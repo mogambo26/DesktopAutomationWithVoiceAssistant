@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sutradhar</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gl"></canvas>
+
+<div id="app">
+  <header id="bar">
+    <div class="brand"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><use href="#logo"/></svg><span>SUTRADHAR</span></div>
+    <div class="spacer"></div>
+    <span class="pill" id="pill-teach" hidden></span>
+    <span class="pill rec" id="pill-rec" hidden>● REC</span>
+    <span class="pill rec" id="pill-stream" hidden>● LIVE</span>
+    <span class="pill" id="pill-learn"></span>
+    <span class="pill" id="pill-net"></span>
+    <button class="wbtn" data-act="minimize" title="Minimise">–</button>
+    <button class="wbtn" data-act="maximize" title="Maximise">▢</button>
+    <button class="wbtn" data-act="hide" title="Hide the dashboard (Sutradhar keeps running)">✕</button>
+  </header>
+
+  <nav id="rail">
+    <button class="nav on" data-page="assistant"><i>◈</i><b data-i="nav_assistant">Assistant</b></button>
+    <button class="nav" data-page="studio"><i>✦</i><b data-i="nav_studio">Studio</b></button>
+    <button class="nav" data-page="skills"><i>❝</i><b data-i="nav_skills">Skills</b></button>
+    <button class="nav" data-page="insights"><i>◔</i><b data-i="nav_insights">Insights</b></button>
+    <button class="nav" data-page="settings"><i>⚙</i><b data-i="nav_settings">Settings</b></button>
+    <div class="spacer"></div>
+    <button class="nav small" id="orb-toggle"><i>◐</i><b data-i="hide_orb">Hide orb</b></button>
+    <button class="nav small danger" id="exit"><i>⏻</i><b data-i="exit">Exit Sutradhar</b></button>
+  </nav>
+
+  <main id="stage">
+    <!-- ================= ASSISTANT ================= -->
+    <section class="page on" id="p-assistant">
+      <div class="hero">
+        <div class="hero-text">
+          <p class="eyebrow" id="eyebrow"></p>
+          <h1 id="greet" class="kinetic live"></h1>
+          <p class="lead" id="lead"></p>
+          <form id="ask" autocomplete="off">
+            <input id="q" type="text" data-ph="ask_ph" placeholder="Ask or say anything…">
+            <button type="button" class="mic" id="mic" title="Listen (Ctrl+Alt+Space)"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12z"/></svg></button>
+          </form>
+          <meter id="mic-level" min="0" max="1" value="0" hidden aria-label="Microphone input level"></meter>
+          <div id="chips" class="chips"></div>
+          <div class="control-strip glass" aria-label="Quick session controls">
+            <button class="btn" id="quick-screenshot">📸 Screenshot</button>
+            <button class="btn" id="quick-explorer">📁 File Explorer</button>
+            <button class="btn" id="quick-downloads">⬇ Downloads</button>
+            <button class="btn" id="quick-documents">📄 Documents</button>
+            <button class="btn" id="quick-vscode">💻 VS Code</button>
+            <button class="btn" id="quick-memory">🧠 Memory</button>
+            <button class="btn danger" id="quick-stop-translation">Stop translation</button>
+            <button class="btn danger" id="quick-stop-recording">Stop recording</button>
+            <button class="btn danger" id="quick-stop-stream">Stop stream</button>
+            <button class="btn" id="quick-mic-test">Mic playback</button>
+            <button class="btn" id="quick-voice-test">Test assistant voice</button>
+          </div>
+          <div id="feed" aria-live="polite"></div>
+          <div id="choices"></div>
+          <div id="file-actions"></div>
+          <div id="runbar" hidden><ol id="runsteps" aria-live="polite"></ol><div class="bar"><i id="runfill"></i></div><button class="btn danger" id="runstop" data-i="stop">Stop</button></div>
+          <div id="attach" hidden></div>
+        </div>
+        <div class="hero-core"><div id="core-anchor"></div><div id="statebadge" class="glass"></div></div>
+      </div>
+
+      <div class="marquee" aria-hidden="true"><div class="track" id="marquee"></div></div>
+
+      <section class="block">
+        <h2 class="kinetic scrolltitle" data-i="sec_do">What I can do for you</h2>
+        <div class="grid" id="do-grid"></div>
+      </section>
+
+      <section class="block">
+        <h2 class="kinetic scrolltitle" data-i="sec_live">Live system</h2>
+        <div class="gauges glass" id="gauges"></div>
+      </section>
+    </section>
+
+    <!-- ================= STUDIO ================= -->
+    <section class="page" id="p-studio"><div class="wrap">
+      <h1 class="kinetic" data-i="nav_studio">Studio</h1>
+      <p class="lead" data-i="studio_lead">Hands-on tools. Everything here can also be done by voice.</p>
+      <div class="grid two">
+        <article class="glass tilt card" id="c-translate">
+          <h3 data-i="c_translate">Translate my screen</h3>
+          <p class="muted" data-i="c_translate_d">Shows a translation right over what's on screen. Windows' own language is never changed.</p>
+          <div class="seg" id="tr-lang" data-key="translate_target"><button data-v="en">English</button><button data-v="hi" class="on">हिन्दी</button><button data-v="mr">मराठी</button></div>
+          <div class="seg" data-key="translate_engine"><button data-v="auto" data-i="tr_auto">Automatic</button><button data-v="online" data-i="tr_online">Prefer online</button><button data-v="offline" data-i="tr_offline">Offline only</button></div>
+          <div class="row"><button class="btn" id="ocr-check" data-i="tr_check">Test screen reader (OCR)</button></div>
+          <p id="ocr-status" class="muted" role="status" hidden></p>
+          <div class="row"><button class="btn primary" id="tr-once" data-i="translate_once">Translate now</button><button class="btn" id="tr-live" data-i="translate_live">Live</button><button class="btn" id="tr-stop" data-i="translate_stop">Remove</button></div>
+        </article>
+        <article class="glass tilt card" id="c-record">
+          <h3 data-i="c_record">Screen recording</h3>
+          <p class="muted" data-i="c_record_d">Built-in recorder (no setup) or OBS Studio.</p>
+          <label class="field"><span data-i="minutes">Minutes</span><input type="range" id="rec-min" min="0" max="30" value="1"><output id="rec-out">1</output></label>
+          <div class="row"><button class="btn primary" id="rec-start" data-i="rec_start">Start</button><button class="btn danger" id="rec-stop" data-i="rec_stop">Stop</button></div>
+        </article>
+        <article class="glass tilt card" id="c-stream">
+          <h3>OBS Livestream</h3><p class="muted">Uses your existing OBS scene and stream settings. Starting requires confirmation.</p>
+          <div class="row"><button class="btn primary" id="stream-start">Start stream</button><button class="btn danger" id="stream-stop">Stop stream</button><button class="btn" id="stream-status">Check status</button></div>
+          <p id="stream-state" role="status">Status not checked</p>
+        </article>
+        <article class="glass tilt card" id="c-transcript">
+          <h3>Translation reading view</h3><p class="muted">Latest complete translations, including text too long to fit in the overlay.</p>
+          <div id="translation-reading" tabindex="0" aria-live="polite">No translation yet.</div>
+        </article>
+        <article class="glass tilt card" id="c-files">
+          <h3 data-i="c_files">Files</h3>
+          <p class="muted" data-i="c_files_d">Drop a file here, then pick a format.</p>
+          <div class="drop" id="drop"><b>⬇</b><span data-i="drop">Drop a file here</span></div>
+          <div class="row"><button class="btn" id="pick-file" data-i="choose_file">Choose file…</button><span id="file-name" class="muted"></span></div>
+          <div class="seg" id="fmt-chips"></div>
+        </article>
+        <article class="glass tilt card" id="c-code">
+          <h3 data-i="c_code">Code in VS Code</h3>
+          <p class="muted" id="ws-label"></p>
+          <div class="row"><button class="btn" id="pick-folder" data-i="browse">Browse…</button><button class="btn primary" id="open-vsc" data-i="open_vsc">Open in VS Code</button></div>
+          <div class="row"><input id="code-q" class="in" data-ph="code_ph" placeholder="Write code for…"><button class="btn" id="code-go">▶</button></div>
+        </article>
+        <article class="glass tilt card" id="c-wa">
+          <h3>WhatsApp</h3>
+          <p class="muted" data-i="c_wa_d">I'll show you the message and ask before sending.</p>
+          <input id="wa-to" class="in" data-ph="wa_to" placeholder="To (name)">
+          <input id="wa-msg" class="in" data-ph="wa_msg" placeholder="Message">
+          <div class="row"><button class="btn primary" id="wa-send" data-i="send">Send</button></div>
+        </article>
+        <article class="glass tilt card" id="c-font">
+          <h3 data-i="c_font">Document font</h3>
+          <p class="muted" data-i="c_font_d">Edits the open PowerPoint, Word or Excel file.</p>
+          <label class="field"><span data-i="size">Size</span><input type="range" id="font-size" min="8" max="96" value="24"><output id="font-out">24</output></label>
+          <div class="seg" id="font-scope"><button data-v="all" class="on" data-i="all">Everything</button><button data-v="title" data-i="titles">Titles</button><button data-v="body" data-i="body">Body</button></div>
+          <div class="row"><button class="btn primary" id="font-go" data-i="apply">Apply</button></div>
+        </article>
+      </div>
+    </div></section>
+
+    <!-- ================= SKILLS ================= -->
+    <section class="page" id="p-skills"><div class="wrap">
+      <h1 class="kinetic" data-i="nav_skills">Skills</h1>
+      <p class="lead" data-i="skills_lead">Everything I understand, in English, हिन्दी and मराठी. Click any phrase to try it.</p>
+      <div class="row"><div class="seg" id="sk-lang"><button data-v="en" class="on">English</button><button data-v="hi">हिन्दी</button><button data-v="mr">मराठी</button></div><input id="sk-q" class="in" data-ph="search" placeholder="Search…"></div>
+      <div id="sk-list" class="skills"></div>
+    </div></section>
+
+    <!-- ================= INSIGHTS ================= -->
+    <section class="page" id="p-insights"><div class="wrap">
+      <h1 class="kinetic" data-i="nav_insights">Insights</h1>
+      <article class="glass card">
+        <label class="switch"><input type="checkbox" id="learn-on"><i></i><span data-i="learn_on">Learn from my usage</span></label>
+        <label class="switch"><input type="checkbox" id="learn-apps"><i></i><span data-i="learn_apps">Also notice which apps I use</span></label>
+        <p class="muted" data-i="learn_note">Everything stays on this PC. Only app names and actions are stored — never screen content or what you type. Commands you teach me are always remembered.</p>
+      </article>
+      <article class="glass card"><h3 data-i="when">When you do things</h3><canvas id="hours" height="150"></canvas></article>
+      <div class="grid two">
+        <article class="glass card"><h3 data-i="most">Most used</h3><ul id="top-list" class="list"></ul></article>
+        <article class="glass card"><h3 data-i="taught">Things you taught me</h3><ul id="phrase-list" class="list"></ul></article>
+      </div>
+      <button class="btn danger" id="wipe" data-i="wipe">Erase everything I learned</button>
+    </div></section>
+
+    <!-- ================= SETTINGS ================= -->
+    <section class="page" id="p-settings"><div class="wrap">
+      <h1 class="kinetic" data-i="nav_settings">Settings</h1>
+      <article class="glass card"><h3 data-i="s_voice">Voice</h3>
+        <div class="setrow"><span data-i="s_lang">Reply language</span><div class="seg" data-key="ui_lang"><button data-v="auto">Auto</button><button data-v="en">English</button><button data-v="hi">हिन्दी</button><button data-v="mr">मराठी</button></div></div>
+        <div class="setrow"><span data-i="s_gender">Voice</span><div class="seg" data-key="voice_gender"><button data-v="female" data-i="female">Female</button><button data-v="male" data-i="male">Male</button></div></div>
+        <div class="setrow"><span data-i="s_style">Style</span><div class="seg" data-key="voice_style"><button data-v="natural">Natural</button><button data-v="holo">Holo</button><button data-v="warm">Warm</button></div></div>
+        <div class="setrow"><span data-i="s_speed">Speed</span><label class="field"><input type="range" min="-30" max="40" data-key="voice_rate"><output></output></label></div>
+        <div class="setrow"><span data-i="s_pitch">Pitch</span><label class="field"><input type="range" min="-20" max="20" data-key="voice_pitch"><output></output></label></div>
+        <div class="setrow"><span data-i="s_speak">What to speak</span><div class="seg" data-key="speak_mode"><button data-v="all" data-i="all2">Everything</button><button data-v="answers" data-i="answers">Answers</button><button data-v="off" data-i="off">Nothing</button></div></div>
+        <div class="setrow"><span data-i="s_persona">Personality</span><div class="seg" data-key="persona_style"><button data-v="friendly" data-i="friendly">Friendly</button><button data-v="concise" data-i="concise">Concise</button></div></div>
+        <div class="setrow"><span>Speech synthesis</span><div class="seg" data-key="tts_mode"><button data-v="auto">Auto</button><button data-v="online">Prefer online</button><button data-v="offline">Local only</button></div></div>
+        <div class="row"><button class="btn primary" id="test-voice" data-i="test_voice">Test voice</button></div>
+      </article>
+      <article class="glass card"><h3 data-i="s_listen">Listening</h3>
+        <div class="setrow"><span>Enable microphone recognition</span><label class="switch"><input type="checkbox" data-key="recognition_enabled"><i></i></label></div>
+        <div class="setrow"><span data-i="s_stt">Speech recognition</span><div class="seg" data-key="stt_mode"><button data-v="auto">Auto</button><button data-v="online">Online</button><button data-v="offline">Offline</button></div></div>
+        <div class="setrow"><span><span data-i="s_wake">Wake word</span> <small id="wake-status" role="status" aria-live="polite" style="display:block;opacity:.75"></small></span><label class="switch"><input type="checkbox" data-key="wake_enabled"><i></i></label></div>
+        <p class="muted">Offline wake phrase: Hey Sutradhar</p>
+        <div class="row"><button class="btn" id="test-microphone">Test microphone</button></div>
+        <div class="setrow"><span data-i="s_chime">Chimes</span><label class="switch"><input type="checkbox" data-key="earcons"><i></i></label></div>
+      </article>
+
+      <article class="glass card"><h3>Browser console</h3>
+        <div class="setrow"><span>Enable on this computer</span><label class="switch"><input type="checkbox" data-key="api_enabled" aria-label="Enable browser console"><i></i></label></div>
+        <div class="row">
+          <button class="btn" id="copy-console-token">Copy local API token</button>
+          <button class="btn primary" id="open-browser-console">Open in browser</button>
+        </div>
+      </article>
+      <article class="glass card"><h3>Free OpenRouter AI</h3>
+        <div class="setrow"><span>Allow cloud AI for questions and unknown commands</span><label class="switch"><input type="checkbox" data-key="cloud_ai"><i></i></label></div>
+        <button class="btn" id="set-gemini-key">OpenRouter setup information</button>
+      </article>
+      <article class="glass card"><h3 data-i="s_you">About you</h3>
+        <div class="setrow"><span data-i="s_name">What should I call you?</span><input class="in" data-key="user_name"></div>
+        <div class="setrow"><span data-i="s_city">Home city (weather)</span><input class="in" data-key="home_city"></div>
+      </article>
+      <article class="glass card"><h3 data-i="s_look">Appearance & performance</h3>
+        <div class="setrow"><span data-i="s_motion">Reduce motion (faster on slow PCs)</span><label class="switch"><input type="checkbox" data-key="reduce_motion"><i></i></label></div>
+        <div class="setrow"><span data-i="s_auto">Start with Windows</span><label class="switch"><input type="checkbox" data-key="autostart"><i></i></label></div>
+      </article>
+    </div></section>
+  </main>
+</div>
+
+<div id="toast"></div>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+  <g id="logo" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+    <path d="M20 4a16 16 0 0 1 13.9 8" opacity=".9"/><path d="M36 20a16 16 0 0 1-8 13.9" opacity=".7"/><path d="M12 33.9A16 16 0 0 1 4 20" opacity=".5"/>
+    <path d="M20 11.5L28.5 25.5H11.5Z M20 11.5V20 M28.5 25.5L20 20 M11.5 25.5L20 20" opacity=".8"/>
+    <circle cx="20" cy="11.5" r="2.2" fill="currentColor"/><circle cx="28.5" cy="25.5" r="2.2" fill="currentColor"/><circle cx="11.5" cy="25.5" r="2.2" fill="currentColor"/>
+    <path d="M20 16.2L23.8 20 20 23.8 16.2 20Z" fill="currentColor"/>
+  </g></defs></svg>
+
+<script src="qrc:///qtwebchannel/qwebchannel.js"></script>
+<script src="gl.js"></script>
+<script src="kinetic.js"></script>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

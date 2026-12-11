@@ -1,0 +1,523 @@
+﻿intent,risk,source,handler,declared_slot_hints,raw_phrases_and_fixed_values,parity
+app.open,low,sutradhar/nlu/intents.py:22,sutradhar/skills/apps.py:49,app,"en: open {app} | launch {app} | start {app} | run {app} | open up {app} | open the {app} | bring up {app} | open the {app} app
+hi: {app} खोलो | {app} खोलिए | {app} खोल दो | {app} खोल | {app} खोलें | {app} चालू करो | {app} चालू कर दो | {app} चलाओ | {app} शुरू करो | {app} ओपन करो | {app} स्टार्ट करो | {app} लॉन्च करो
+mr: {app} उघड | {app} उघडा | {app} उघडून दे | {app} सुरू कर | {app} सुरू करा | {app} चालू कर | {app} चालू करा | {app} ओपन कर | {app} ओपन करा | {app} स्टार्ट कर | {app} लाँच कर
+rom: kholo {app} | chalu karo {app} | {app} kholo | {app} khol do | {app} khol | {app} chalu karo | {app} open karo | {app} start karo | {app} ughad | {app} ughda | {app} suru kar | {app} chalu kar | {app} open kar",OPEN
+app.close,medium,sutradhar/nlu/intents.py:28,sutradhar/skills/apps.py:95,app,"en: close {app} | quit {app} | exit {app} | terminate {app} | close the {app} | shut {app}
+hi: {app} बंद करो | {app} बंद कर दो | {app} बंद कर | {app} बंद करें | {app} को बंद करो | {app} को बंद कर दो | {app} क्लोज करो | {app} बंद करिए
+mr: {app} बंद कर | {app} बंद करा | {app} बंद करून टाक | {app} ला बंद कर | {app} क्लोज कर | {app} बंद करून टाका
+rom: {app} band karo | {app} band kar | {app} band kar do | {app} close karo | {app} band kara",OPEN
+web.search,low,sutradhar/nlu/intents.py:34,sutradhar/skills/web.py:15,query,"en: search for {query} | search {query} | google {query} | search google for {query} | look up {query} | search the web for {query} | find {query} on google | search on google {query}
+hi: {query} सर्च करो | {query} खोजो | {query} गूगल करो | {query} के बारे में खोजो | गूगल पर {query} सर्च करो | गूगल पर {query} खोजो | {query} ढूंढो | सर्च करो {query}
+mr: {query} शोध | {query} शोधा | {query} सर्च कर | {query} सर्च करा | गूगलवर {query} शोध | गूगलवर {query} सर्च कर | {query} शोधून दे | {query} बद्दल शोध | सर्च कर {query}
+rom: {query} search karo | {query} search kar | {query} google karo | {query} dhundo | {query} shodh | search karo {query}",OPEN
+web.youtube_search,low,sutradhar/nlu/intents.py:40,sutradhar/skills/web.py:21,query,"en: search {query} on youtube | search youtube for {query} | youtube search {query} | find {query} on youtube
+hi: यूट्यूब पर {query} सर्च करो | यूट्यूब पर {query} खोजो | {query} यूट्यूब पर खोजो | {query} यूट्यूब पर सर्च करो
+mr: यूट्यूबवर {query} शोध | यूट्यूबवर {query} सर्च कर | {query} यूट्यूबवर शोध | युट्युबवर {query} शोध
+rom: youtube par {query} search karo | {query} youtube par dhundo",OPEN
+web.youtube_play,low,sutradhar/nlu/intents.py:46,sutradhar/skills/web.py:27,query,"en: play {query} on youtube | youtube play {query} | play {query} youtube | play {query} | play the song {query} | play song {query}
+hi: यूट्यूब पर {query} बजाओ | यूट्यूब पर {query} चलाओ | {query} यूट्यूब पर चलाओ | {query} बजाओ | {query} गाना बजाओ | गाना {query} बजाओ | {query} लगाओ | {query} गाना लगाओ | गाना {query} लगाओ
+mr: यूट्यूबवर {query} लाव | {query} यूट्यूबवर लाव | {query} वाजव | {query} लाव | {query} गाणे लाव | गाणे {query} लाव | {query} गाणं लाव | {query} लावा
+rom: {query} bajao | {query} laga do | {query} lagao | {query} laav | play karo {query} | {query} play karo",OPEN
+web.open,low,sutradhar/nlu/intents.py:52,sutradhar/skills/web.py:51,site,"en: go to {site} | browse to {site} | open website {site} | visit {site} | open the website {site}
+hi: {site} वेबसाइट खोलो | वेबसाइट {site} खोलो | {site} साइट खोलो
+mr: {site} वेबसाइट उघड | वेबसाइट {site} उघड | {site} साइट उघड
+rom: {site} website kholo | website {site} kholo",OPEN
+media.play_pause,low,sutradhar/nlu/intents.py:58,sutradhar/skills/system.py:78,,"en: pause | resume | play | pause music | pause the music | resume music | play music | pause the video | pause the song | play pause | stop the music | stop music | continue
+hi: गाना रोको | गाना पॉज करो | पॉज करो | पॉज | गाना चालू करो | गाना शुरू करो | गाना चला दो | प्ले करो | रिज्यूम करो | म्यूजिक रोको | म्यूजिक चालू करो | वीडियो रोको | वीडियो चलाओ
+mr: गाणे थांबव | गाणं थांबव | गाणे बंद कर | पॉज कर | पॉज | गाणे सुरू कर | गाणं सुरू कर | गाणे चालू कर | प्ले कर | म्युझिक थांबव | व्हिडिओ थांबव | व्हिडिओ सुरू कर
+rom: gana roko | gana band karo | pause karo | gana chalu karo | play karo | gaana roko",OPEN
+media.next,low,sutradhar/nlu/intents.py:64,sutradhar/skills/system.py:83,,"en: next song | next track | skip | skip this song | next | skip song | play next
+hi: अगला गाना | अगला गाना चलाओ | अगला | गाना बदलो | अगला गाना लगाओ | अगला गाना बजाओ
+mr: पुढचे गाणे | पुढचं गाणं | पुढचे गाणे लाव | पुढचा | गाणे बदल | पुढचं गाणं लाव
+rom: agla gana | next gana | agla gaana | agla gana lagao",OPEN
+media.prev,low,sutradhar/nlu/intents.py:70,sutradhar/skills/system.py:88,,"en: previous song | previous track | go back a song | last song | previous
+hi: पिछला गाना | पिछला | पहले वाला गाना | पिछला गाना लगाओ
+mr: मागचे गाणे | मागचं गाणं | मागचा | आधीचे गाणे | मागचं गाणं लाव
+rom: pichla gana | previous gana | pichla gaana",OPEN
+volume.up,low,sutradhar/nlu/intents.py:76,sutradhar/skills/system.py:29,,"en: volume up | turn up the volume | increase volume | increase the volume | louder | raise the volume | turn it up | make it louder | sound up
+hi: आवाज बढ़ाओ | आवाज बढ़ा दो | आवाज तेज करो | आवाज़ तेज़ करो | वॉल्यूम बढ़ाओ | आवाज ज्यादा करो | आवाज तेज कर दो | आवाज बढ़ाइए | वॉल्यूम तेज करो | वॉल्यूम बढ़ा दो
+mr: आवाज वाढव | आवाज वाढवा | आवाज जास्त कर | आवाज मोठा कर | आवाज मोठी कर | व्हॉल्यूम वाढव | आवाज वाढवून दे | आवाज मोठा करा | व्हॉल्यूम वाढवा
+rom: awaz badhao | volume badhao | awaz tez karo | awaz vadhav | volume badha | awaaz badhao | volume up karo",OPEN
+volume.down,low,sutradhar/nlu/intents.py:82,sutradhar/skills/system.py:34,,"en: volume down | lower the volume | decrease volume | decrease the volume | reduce volume | quieter | turn down the volume | turn it down | make it quieter | sound down
+hi: आवाज कम करो | आवाज कम कर दो | आवाज घटाओ | वॉल्यूम कम करो | आवाज धीमी करो | आवाज धीरे करो | वॉल्यूम घटाओ | आवाज कम करें | वॉल्यूम कम कर दो
+mr: आवाज कमी कर | आवाज कमी करा | आवाज कमी करून टाक | आवाज हळू कर | आवाज हळू करा | व्हॉल्यूम कमी कर | व्हॉल्यूम कमी करा | आवाज कमी करून दे
+rom: awaz kam karo | volume kam karo | awaz kam kar | awaz halu kar | awaaz kam karo | volume down karo",OPEN
+volume.set,low,sutradhar/nlu/intents.py:88,sutradhar/skills/system.py:39,level,"en: set volume to {level} | volume {level} | volume to {level} | set the volume to {level} | set volume {level} percent | set the volume to {level} percent | volume at {level}
+hi: आवाज {level} करो | आवाज {level} कर दो | वॉल्यूम {level} करो | आवाज {level} प्रतिशत करो | वॉल्यूम {level} प्रतिशत करो | आवाज {level} पर सेट करो | आवाज {level} परसेंट करो
+mr: आवाज {level} कर | आवाज {level} करा | व्हॉल्यूम {level} कर | आवाज {level} टक्के कर | व्हॉल्यूम {level} टक्के कर | आवाज {level} वर सेट कर
+rom: awaz {level} karo | volume {level} karo | awaaz {level} karo | awaz {level} kar",OPEN
+volume.mute,low,sutradhar/nlu/intents.py:94,sutradhar/skills/system.py:44,,"en: mute | mute the sound | mute volume | silence | mute it | mute the volume | mute audio
+hi: म्यूट करो | म्यूट कर दो | आवाज बंद करो | आवाज बंद कर दो | आवाज म्यूट करो | म्यूट
+mr: म्यूट कर | म्यूट करा | आवाज बंद कर | आवाज बंद करा | आवाज म्यूट कर | म्यूट
+rom: mute karo | awaz band karo | mute kar | awaaz band karo",OPEN
+volume.unmute,low,sutradhar/nlu/intents.py:100,sutradhar/skills/system.py:49,,"en: unmute | unmute the sound | unmute volume | unmute it | sound on | unmute audio
+hi: अनम्यूट करो | आवाज चालू करो | आवाज चालू कर दो | आवाज वापस लाओ | अनम्यूट
+mr: अनम्यूट कर | आवाज चालू कर | आवाज सुरू कर | आवाज परत आण | अनम्यूट
+rom: unmute karo | awaz chalu karo | awaaz chalu karo",OPEN
+brightness.up,low,sutradhar/nlu/intents.py:106,sutradhar/skills/system.py:62,,"en: brightness up | increase brightness | increase the brightness | brighter | raise brightness | make it brighter
+hi: ब्राइटनेस बढ़ाओ | ब्राइटनेस बढ़ा दो | रोशनी बढ़ाओ | स्क्रीन तेज करो | ब्राइटनेस तेज करो
+mr: ब्राइटनेस वाढव | ब्राइटनेस वाढवा | उजेड वाढव | स्क्रीन उजळ कर | ब्राइटनेस जास्त कर
+rom: brightness badhao | brightness tez karo | brightness vadhav",OPEN
+brightness.down,low,sutradhar/nlu/intents.py:112,sutradhar/skills/system.py:67,,"en: brightness down | decrease brightness | decrease the brightness | dimmer | lower brightness | reduce brightness | make it dimmer
+hi: ब्राइटनेस कम करो | ब्राइटनेस घटाओ | रोशनी कम करो | स्क्रीन धीमी करो | ब्राइटनेस कम कर दो
+mr: ब्राइटनेस कमी कर | ब्राइटनेस कमी करा | उजेड कमी कर | स्क्रीन मंद कर | ब्राइटनेस कमी करून टाक
+rom: brightness kam karo | brightness ghatao | brightness kami kar",OPEN
+brightness.set,low,sutradhar/nlu/intents.py:118,sutradhar/skills/system.py:72,level,"en: set brightness to {level} | brightness {level} | brightness to {level} | set the brightness to {level} | set brightness {level} percent
+hi: ब्राइटनेस {level} करो | ब्राइटनेस {level} कर दो | ब्राइटनेस {level} प्रतिशत करो | ब्राइटनेस {level} परसेंट करो
+mr: ब्राइटनेस {level} कर | ब्राइटनेस {level} करा | ब्राइटनेस {level} टक्के कर
+rom: brightness {level} karo | brightness {level} kar",OPEN
+window.minimize,low,sutradhar/nlu/intents.py:124,sutradhar/skills/system.py:116,,"en: minimize | minimize window | minimize this window | minimise | minimise window
+hi: विंडो छोटी करो | मिनिमाइज करो | मिनिमाइज कर दो | विंडो मिनिमाइज करो | विंडो छोटा करो
+mr: विंडो लहान कर | मिनिमाइझ कर | मिनिमाइज कर | विंडो मिनिमाइझ कर
+rom: minimize karo | window chhoti karo",OPEN
+window.maximize,low,sutradhar/nlu/intents.py:130,sutradhar/skills/system.py:124,,"en: maximize | maximize window | maximize this window | maximise | make it bigger | full window
+hi: विंडो बड़ी करो | मैक्सिमाइज करो | विंडो मैक्सिमाइज करो | विंडो बड़ा करो | विंडो बडी करो
+mr: विंडो मोठी कर | मॅक्सिमाइझ कर | विंडो मॅक्सिमाइझ कर | विंडो मोठा कर | मैक्सिमाइज कर
+rom: maximize karo | window badi karo",OPEN
+window.close,medium,sutradhar/nlu/intents.py:136,sutradhar/skills/system.py:132,,"en: close window | close this window | close the window | close current window | close this
+hi: विंडो बंद करो | यह विंडो बंद करो | इस विंडो को बंद करो | विंडो बंद कर दो | ये विंडो बंद करो
+mr: विंडो बंद कर | ही विंडो बंद कर | ही विंडो बंद करा | विंडो बंद करा
+rom: window band karo | yeh window band karo",OPEN
+window.show_desktop,low,sutradhar/nlu/intents.py:142,sutradhar/skills/system.py:146,,"en: show desktop | minimize all | minimize all windows | show the desktop | go to desktop
+hi: डेस्कटॉप दिखाओ | सब विंडो छोटी करो | सब मिनिमाइज करो | डेस्कटॉप पर जाओ
+mr: डेस्कटॉप दाखव | सगळ्या विंडो लहान कर | सर्व मिनिमाइझ कर | डेस्कटॉप दाखवा | डेस्कटॉपवर जा
+rom: desktop dikhao | sab minimize karo | desktop dakhav",OPEN
+window.switch,low,sutradhar/nlu/intents.py:148,sutradhar/skills/system.py:151,,"en: switch window | next window | switch windows | alt tab | change window
+hi: विंडो बदलो | दूसरी विंडो पर जाओ | अगली विंडो | विंडो स्विच करो
+mr: विंडो बदल | दुसऱ्या विंडोवर जा | पुढची विंडो | विंडो स्विच कर
+rom: window badlo | agli window",OPEN
+window.focus,low,sutradhar/nlu/intents.py:154,sutradhar/skills/system.py:166,app,"en: switch to {app} | go to the {app} window | focus {app} | show {app} | bring {app} to front
+hi: {app} पर जाओ | {app} पर स्विच करो | {app} दिखाओ | {app} विंडो पर जाओ
+mr: {app} वर जा | {app} वर स्विच कर | {app} दाखव | {app} विंडोवर जा
+rom: {app} par jao | {app} par switch karo | {app} dikhao",OPEN
+window.snap_left,low,sutradhar/nlu/intents.py:160,sutradhar/skills/system.py:156,,"en: snap left | snap window left | move window to the left | snap this window left | window left
+hi: विंडो बाईं तरफ करो | विंडो बाएं करो | विंडो बाईं ओर करो | विंडो लेफ्ट करो
+mr: विंडो डावीकडे कर | विंडो डाव्या बाजूला कर | विंडो लेफ्ट कर
+rom: window left karo | window baayen karo",OPEN
+window.snap_right,low,sutradhar/nlu/intents.py:166,sutradhar/skills/system.py:161,,"en: snap right | snap window right | move window to the right | snap this window right | window right
+hi: विंडो दाईं तरफ करो | विंडो दाएं करो | विंडो दाईं ओर करो | विंडो राइट करो
+mr: विंडो उजवीकडे कर | विंडो उजव्या बाजूला कर | विंडो राइट कर
+rom: window right karo | window daayen karo",OPEN
+screen.screenshot,low,sutradhar/nlu/intents.py:172,sutradhar/skills/screen.py:118,,"en: take a screenshot | screenshot | capture screen | capture the screen | take screenshot | screen shot | take a screen shot | grab the screen
+hi: स्क्रीनशॉट लो | स्क्रीनशॉट ले लो | स्क्रीन कैप्चर करो | स्क्रीनशॉट निकालो | स्क्रीनशॉट | स्क्रीन शॉट लो | स्क्रीनशॉट खींचो
+mr: स्क्रीनशॉट घे | स्क्रीनशॉट काढ | स्क्रीनशॉट घ्या | स्क्रीनशॉट | स्क्रीन शॉट घे | स्क्रीनशॉट काढा
+rom: screenshot lo | screenshot le | screenshot kadh | screenshot nikalo",OPEN
+screen.read,low,sutradhar/nlu/intents.py:178,sutradhar/skills/screen.py:138,,"en: read the screen | read screen | what is on my screen | what's on the screen | extract text from screen | read what's on screen
+hi: स्क्रीन पढ़ो | स्क्रीन पर क्या है | स्क्रीन का टेक्स्ट निकालो | स्क्रीन पढ़कर सुनाओ | स्क्रीन पर क्या लिखा है
+mr: स्क्रीन वाच | स्क्रीनवर काय आहे | स्क्रीनवरील मजकूर काढ | स्क्रीन वाचून दाखव | स्क्रीनवर काय लिहिले आहे
+rom: screen padho | screen par kya hai | screen vach",OPEN
+input.press,medium,sutradhar/nlu/intents.py:184,sutradhar/skills/system.py:208,key,"en: copy => key=ctrl+c | paste => key=ctrl+v | cut => key=ctrl+x | undo => key=ctrl+z | redo => key=ctrl+y | select all => key=ctrl+a | copy this => key=ctrl+c | paste it => key=ctrl+v | press {key} | hit {key} | press the {key} key | hit the {key} key | {key} key | press {key} key
+hi: {key} दबाओ | {key} प्रेस करो | {key} की दबाओ | {key} करो | {key} कर दो
+mr: {key} दाबा | {key} दाब | {key} प्रेस कर | {key} की दाबा | {key} कर | {key} करा
+rom: {key} dabao | {key} press karo | {key} karo",OPEN
+screen.click_text,medium,sutradhar/nlu/intents.py:190,sutradhar/skills/screen.py:147,text,"en: click on {text} | click the {text} button | click {text} | tap {text} | press the {text} button | hit the {text} button
+hi: {text} पर क्लिक करो | {text} क्लिक करो | {text} बटन दबाओ | {text} पर क्लिक कर दो | {text} बटन पर क्लिक करो | {text} दबाओ
+mr: {text} वर क्लिक कर | {text} क्लिक कर | {text} बटण दाब | {text} दाबा | {text} वर क्लिक करा | {text} बटण दाबा
+rom: {text} par click karo | {text} click karo | {text} var click kar",OPEN
+input.click,medium,sutradhar/nlu/intents.py:196,sutradhar/skills/system.py:244,,"en: click | left click | double click => button=double | right click => button=right | mouse click
+hi: क्लिक करो | डबल क्लिक करो => button=double | राइट क्लिक करो => button=right | माउस क्लिक करो
+mr: क्लिक कर | डबल क्लिक कर => button=double | राइट क्लिक कर => button=right | माउस क्लिक कर
+rom: click karo | double click karo => button=double | right click karo => button=right",OPEN
+input.type,medium,sutradhar/nlu/intents.py:202,sutradhar/skills/system.py:190,text,"en: type {text} | write {text} | type out {text} | dictate {text} | type in {text}
+hi: {text} टाइप करो | लिखो {text} | टाइप करो {text} | {text} लिखो | {text} टाइप कर दो
+mr: {text} टाइप कर | लिही {text} | {text} लिही | टाइप कर {text} | {text} टाइप करा
+rom: {text} type karo | type karo {text} | likho {text} | {text} likho",OPEN
+input.scroll,low,sutradhar/nlu/intents.py:208,sutradhar/skills/system.py:235,,"en: scroll down => dir=down | scroll up => dir=up | page down => dir=down | page up => dir=up | scroll down a bit => dir=down
+hi: नीचे स्क्रोल करो => dir=down | ऊपर स्क्रोल करो => dir=up | नीचे जाओ => dir=down | ऊपर जाओ => dir=up
+mr: खाली स्क्रोल कर => dir=down | वर स्क्रोल कर => dir=up | खाली जा => dir=down | वर जा => dir=up
+rom: neeche scroll karo => dir=down | upar scroll karo => dir=up",OPEN
+clipboard.read,low,sutradhar/nlu/intents.py:214,sutradhar/skills/system.py:255,,"en: read clipboard | what's in my clipboard | what is in my clipboard | read my clipboard | show clipboard
+hi: क्लिपबोर्ड पढ़ो | क्लिपबोर्ड में क्या है | क्लिपबोर्ड दिखाओ
+mr: क्लिपबोर्ड वाच | क्लिपबोर्डमध्ये काय आहे | क्लिपबोर्ड दाखव
+rom: clipboard padho | clipboard dikhao",OPEN
+system.lock,low,sutradhar/nlu/intents.py:220,sutradhar/skills/system.py:271,,"en: lock the computer | lock computer | lock screen | lock my pc | lock pc | lock | lock the screen | lock my computer | lock the pc
+hi: कंप्यूटर लॉक करो | पीसी लॉक करो | स्क्रीन लॉक करो | लॉक करो | लैपटॉप लॉक करो | कंप्यूटर लॉक कर दो
+mr: कॉम्प्युटर लॉक कर | पीसी लॉक कर | स्क्रीन लॉक कर | लॉक कर | लॅपटॉप लॉक कर | कॉम्प्युटर लॉक करा
+rom: lock karo | pc lock karo | computer lock karo | lock kar",OPEN
+system.sleep,medium,sutradhar/nlu/intents.py:226,sutradhar/skills/system.py:276,,"en: sleep | put the computer to sleep | sleep mode | go to sleep | put my pc to sleep | put the pc to sleep
+hi: कंप्यूटर स्लीप करो | स्लीप मोड चालू करो | स्लीप करो | पीसी स्लीप करो | कंप्यूटर को सुला दो
+mr: कॉम्प्युटर स्लीप कर | स्लीप मोड | स्लीप कर | पीसी स्लीप कर | स्लीप मोड चालू कर
+rom: sleep karo | computer sleep karo | pc sleep karo",OPEN
+system.shutdown,high,sutradhar/nlu/intents.py:232,sutradhar/skills/system.py:281,,"en: shut down | shutdown | shut down the computer | turn off the computer | turn off pc | shut down my pc | power off | turn off my computer | shut down the pc | shutdown the computer
+hi: कंप्यूटर बंद करो | पीसी बंद करो | शटडाउन करो | लैपटॉप बंद करो | कंप्यूटर शट डाउन करो | कंप्यूटर बंद कर दो | शटडाउन
+mr: कॉम्प्युटर बंद कर | पीसी बंद कर | शटडाउन कर | लॅपटॉप बंद कर | कॉम्प्युटर बंद करा | शटडाउन
+rom: shutdown karo | computer band karo | pc band karo | laptop band karo",OPEN
+system.restart,high,sutradhar/nlu/intents.py:238,sutradhar/skills/system.py:286,,"en: restart | reboot | restart the computer | restart my pc | restart the pc | reboot the computer | restart computer
+hi: कंप्यूटर रीस्टार्ट करो | रीस्टार्ट करो | पीसी रीस्टार्ट करो | कंप्यूटर दोबारा चालू करो | रीबूट करो | रीस्टार्ट
+mr: कॉम्प्युटर रीस्टार्ट कर | रीस्टार्ट कर | पीसी रीस्टार्ट कर | रीबूट कर | रीस्टार्ट
+rom: restart karo | computer restart karo | pc restart karo",OPEN
+system.cancel_shutdown,low,sutradhar/nlu/intents.py:244,sutradhar/skills/system.py:291,,"en: cancel shutdown | abort shutdown | cancel restart | cancel the shutdown | stop shutdown
+hi: शटडाउन रद्द करो | शटडाउन कैंसल करो | रीस्टार्ट रद्द करो | शटडाउन रोको
+mr: शटडाउन रद्द कर | शटडाउन कॅन्सल कर | रीस्टार्ट रद्द कर | शटडाउन थांबव
+rom: shutdown cancel karo | shutdown roko",OPEN
+system.battery,low,sutradhar/nlu/intents.py:250,sutradhar/skills/system.py:296,,"en: battery | battery status | how much battery | how much battery is left | battery level | check battery | how is my battery
+hi: बैटरी कितनी है | बैटरी कितनी बची है | बैटरी स्टेटस | बैटरी | बैटरी कितने परसेंट है | बैटरी चेक करो
+mr: बॅटरी किती आहे | बॅटरी किती राहिली आहे | बॅटरी स्टेटस | बॅटरी | बॅटरी किती टक्के आहे | बॅटरी चेक कर
+rom: battery kitni hai | battery kitni bachi hai | battery status | battery kiti aahe",OPEN
+system.stats,low,sutradhar/nlu/intents.py:256,sutradhar/skills/system.py:305,,"en: cpu usage | system status | how is my computer | ram usage | memory usage | system info | how is my pc doing | system stats
+hi: सीपीयू कितना है | सिस्टम स्टेटस | कंप्यूटर की स्थिति बताओ | रैम कितनी इस्तेमाल हो रही है | सिस्टम इन्फो | सीपीयू यूसेज
+mr: सीपीयू किती आहे | सिस्टम स्टेटस | कॉम्प्युटरची स्थिती सांग | रॅम किती वापरली आहे | सिस्टम इन्फो | सीपीयू यूसेज
+rom: cpu kitna hai | system status batao | ram kitni use ho rahi hai",OPEN
+files.open_folder,low,sutradhar/nlu/intents.py:262,sutradhar/skills/apps.py:125,folder,"en: open {folder} folder | open my {folder} | show my {folder} | open the {folder} folder | open my {folder} folder | show {folder} folder
+hi: {folder} फोल्डर खोलो | मेरे {folder} खोलो | {folder} फोल्डर दिखाओ | मेरा {folder} फोल्डर खोलो
+mr: {folder} फोल्डर उघड | माझे {folder} उघड | {folder} फोल्डर दाखव | माझा {folder} फोल्डर उघड
+rom: {folder} folder kholo | mere {folder} kholo | {folder} folder dikhao",OPEN
+files.search,low,sutradhar/nlu/intents.py:268,sutradhar/skills/notes.py:54,query,"en: find file {query} | search files for {query} | find {query} file | find my file {query} | search for file {query} | where is my file {query}
+hi: {query} फाइल ढूंढो | फाइल {query} खोजो | {query} फाइल खोजो | मेरी फाइल {query} ढूंढो
+mr: {query} फाइल शोध | फाइल {query} शोध | {query} फाइल शोधा | माझी फाइल {query} शोध
+rom: {query} file dhundo | file {query} dhundo",OPEN
+notes.add,low,sutradhar/nlu/intents.py:274,sutradhar/skills/notes.py:16,text,"en: note {text} | take a note {text} | make a note {text} | remember {text} | note down {text} | add note {text} | remember that {text} | take a note that {text} | add a note {text}
+hi: नोट करो {text} | {text} नोट करो | नोट लिखो {text} | याद रखो {text} | {text} याद रखो | नोट बनाओ {text}
+mr: नोंद कर {text} | {text} नोंद कर | {text} लक्षात ठेव | लक्षात ठेव {text} | नोट कर {text} | {text} नोट कर | नोंद करा {text}
+rom: note karo {text} | {text} note karo | yaad rakho {text} | {text} lakshat thev",OPEN
+notes.list,low,sutradhar/nlu/intents.py:280,sutradhar/skills/notes.py:22,,"en: show my notes | read my notes | what are my notes | list notes | read notes | show notes | my notes
+hi: मेरे नोट्स दिखाओ | नोट्स पढ़ो | नोट्स दिखाओ | मेरे नोट्स पढ़ो | मेरे नोट्स
+mr: माझ्या नोट्स दाखव | नोट्स वाच | नोट्स दाखव | माझे नोट्स वाच | माझे नोट्स
+rom: notes dikhao | notes padho | mere notes",OPEN
+notes.clear,medium,sutradhar/nlu/intents.py:286,sutradhar/skills/notes.py:31,,"en: clear my notes | delete all notes | clear all notes | delete my notes | erase notes
+hi: सारे नोट्स मिटाओ | सब नोट्स हटाओ | नोट्स मिटाओ | सारे नोट्स हटाओ
+mr: सर्व नोट्स पुसून टाक | सगळे नोट्स डिलीट कर | नोट्स डिलीट कर | सर्व नोट्स डिलीट कर
+rom: sab notes hatao | notes delete karo",OPEN
+timer.set,low,sutradhar/nlu/intents.py:292,sutradhar/skills/notes.py:37,duration,"en: set a timer for {duration} | set timer for {duration} | timer for {duration} | set a {duration} timer | start a timer for {duration} | start a {duration} timer | timer {duration} | remind me in {duration}
+hi: {duration} का टाइमर लगाओ | {duration} का टाइमर सेट करो | टाइमर {duration} का लगाओ | {duration} बाद याद दिलाओ | {duration} में याद दिलाना | {duration} का टाइमर चालू करो | {duration} का टाइमर लगा दो
+mr: {duration} चा टायमर लाव | {duration} चा टायमर सेट कर | टायमर {duration} चा लाव | {duration} नंतर आठवण करून दे | {duration} नंतर आठवण कर | {duration} टायमर लाव | {duration} चा टायमर लावा
+rom: {duration} ka timer lagao | {duration} baad yaad dilao | {duration} cha timer lav | timer {duration} ka lagao",OPEN
+reminder.set,low,sutradhar/nlu/intents.py:298,sutradhar/skills/notes.py:43,duration text,"en: remind me to {text} in {duration} | remind me in {duration} to {text} | set a reminder to {text} in {duration}
+hi: {duration} बाद {text} याद दिलाना | {duration} बाद मुझे {text} याद दिलाना | {duration} बाद {text} याद दिलाओ | {duration} में {text} याद दिलाना
+mr: {duration} नंतर {text} आठवण करून दे | {duration} नंतर मला {text} आठवण करून दे | {duration} नंतर {text} ची आठवण करून दे
+rom: {duration} baad {text} yaad dilao | {duration} baad mujhe {text} yaad dilana",OPEN
+timer.cancel,low,sutradhar/nlu/intents.py:304,sutradhar/skills/notes.py:49,,"en: cancel timer | cancel the timer | stop the timer | cancel all timers | delete timer
+hi: टाइमर रद्द करो | टाइमर बंद करो | टाइमर हटाओ | सारे टाइमर रद्द करो
+mr: टायमर रद्द कर | टायमर बंद कर | टायमर काढून टाक | सर्व टायमर रद्द कर
+rom: timer cancel karo | timer band karo",OPEN
+info.time,low,sutradhar/nlu/intents.py:310,sutradhar/skills/info.py:20,,"en: what time is it | what's the time | tell me the time | time | current time | what is the time | whats the time
+hi: कितने बजे हैं | समय क्या हुआ है | टाइम क्या हुआ | अभी कितने बजे हैं | समय बताओ | टाइम बताओ | क्या समय हुआ है | कितना बजा है
+mr: किती वाजले | किती वाजले आहेत | वेळ काय झाली | वेळ सांग | टाइम सांग | आत्ता किती वाजले | किती वाजलेत
+rom: kitne baje hain | time kya hua | kiti vajle | time batao",OPEN
+info.date,low,sutradhar/nlu/intents.py:316,sutradhar/skills/info.py:26,,"en: what's the date | what day is it | today's date | what is today's date | what is the date today | what is the date | date | what's today's date
+hi: आज की तारीख क्या है | आज कौन सा दिन है | तारीख बताओ | आज कौन सी तारीख है | आज क्या वार है | आज क्या तारीख है | आज कौन सा वार है
+mr: आजची तारीख काय आहे | आज कोणता वार आहे | आज कोणता दिवस आहे | तारीख सांग | आज कोणती तारीख आहे | आजची तारीख सांग
+rom: aaj ki tarikh kya hai | aaj kaun sa din hai | aajchi tarikh kai aahe | tarikh batao",OPEN
+info.weather,low,sutradhar/nlu/intents.py:322,sutradhar/skills/info.py:56,city,"en: what's the weather | weather in {city} | how's the weather in {city} | weather | what is the weather like in {city} | what's the weather in {city} | how is the weather | what is the weather | weather today | weather forecast
+hi: मौसम कैसा है | {city} का मौसम | {city} में मौसम कैसा है | मौसम बताओ | आज का मौसम | आज मौसम कैसा है
+mr: हवामान कसे आहे | {city} चे हवामान | {city} मध्ये हवामान कसे आहे | हवामान सांग | आजचे हवामान | आज हवामान कसं आहे | हवामान कसं आहे
+rom: mausam kaisa hai | {city} ka mausam | havaman kase aahe | aaj ka mausam",OPEN
+info.calc,low,sutradhar/nlu/intents.py:328,sutradhar/skills/info.py:76,expr,"en: calculate {expr} | what is {expr} | what's {expr} | compute {expr} | whats {expr} | how much is {expr}
+hi: {expr} कितना होता है | {expr} कितने होते हैं | हिसाब लगाओ {expr} | गणना करो {expr} | {expr} कितना होगा | कैलकुलेट करो {expr}
+mr: {expr} किती होतात | {expr} किती होते | गणना कर {expr} | {expr} किती होईल | हिशोब कर {expr} | कॅल्क्युलेट कर {expr}
+rom: {expr} kitna hota hai | {expr} kiti hote | calculate karo {expr}",OPEN
+macro.run,high,sutradhar/nlu/intents.py:334,sutradhar/skills/macros_skill.py:28,name,"en: run macro {name} | run {name} macro | play macro {name} | execute {name} macro | replay macro {name} | run the {name} macro
+hi: {name} मैक्रो चलाओ | मैक्रो {name} चलाओ | {name} मैक्रो चालू करो | मैक्रो {name} चालू करो
+mr: {name} मॅक्रो चालव | मॅक्रो {name} चालव | {name} मॅक्रो सुरू कर | मॅक्रो {name} सुरू कर
+rom: {name} macro chalao | macro {name} chalao | {name} macro chalva",OPEN
+macro.record,low,sutradhar/nlu/intents.py:340,sutradhar/skills/macros_skill.py:7,name,"en: start recording macro {name} | record a macro called {name} | record macro {name} | teach mode {name} | learn macro {name}
+hi: मैक्रो {name} रिकॉर्ड करो | {name} मैक्रो रिकॉर्ड करो | मैक्रो {name} सीखो | {name} मैक्रो सीखो
+mr: मॅक्रो {name} रेकॉर्ड कर | {name} मॅक्रो रेकॉर्ड कर | मॅक्रो {name} शिक | {name} मॅक्रो शिक
+rom: macro {name} record karo | {name} macro record karo",OPEN
+macro.stop,low,sutradhar/nlu/intents.py:346,sutradhar/skills/macros_skill.py:16,,"en: stop recording | save macro | finish recording | end recording | stop teaching
+hi: रिकॉर्डिंग बंद करो | रिकॉर्डिंग रोको | मैक्रो सेव करो | रिकॉर्डिंग खत्म करो
+mr: रेकॉर्डिंग बंद कर | रेकॉर्डिंग थांबव | मॅक्रो सेव्ह कर | रेकॉर्डिंग संपव
+rom: recording band karo | macro save karo",OPEN
+macro.list,low,sutradhar/nlu/intents.py:352,sutradhar/skills/macros_skill.py:37,,"en: list macros | show my macros | what macros do i have | show macros
+hi: मेरे मैक्रो दिखाओ | मैक्रो दिखाओ | मैक्रो की सूची दिखाओ
+mr: माझे मॅक्रो दाखव | मॅक्रो दाखव | मॅक्रोची यादी दाखव
+rom: macros dikhao | mere macros dikhao",OPEN
+code.generate,low,sutradhar/nlu/intents.py:358,sutradhar/skills/coding.py:325,language prompt,"en: write code for {prompt} in vs code | write code for {prompt} in vscode | write a {language} program to {prompt} in vs code | write {language} code for {prompt} in vs code | open vs code and write {language} code for {prompt} | write code for {prompt} | generate {language} code for {prompt} | write a {language} program to {prompt} | write a program to {prompt} | write {language} code to {prompt} | code for {prompt}
+hi: वीएस कोड में {prompt} का कोड लिखो | वीएस कोड में {language} में {prompt} का कोड लिखो | {prompt} का कोड लिखो | {language} में {prompt} का कोड लिखो | {language} में {prompt} का प्रोग्राम लिखो | {prompt} का प्रोग्राम लिखो
+mr: वीएस कोड मध्ये {prompt} चा कोड लिही | वीएस कोड मध्ये {language} मध्ये {prompt} चा कोड लिही | {prompt} चा कोड लिही | {language} मध्ये {prompt} चा कोड लिही | {language} मध्ये {prompt} चा प्रोग्राम लिही | {prompt} चा प्रोग्राम लिही
+rom: {prompt} ka code likho | {language} mein {prompt} ka code likho",OPEN
+llm.ask,low,sutradhar/nlu/intents.py:364,sutradhar/skills/ai.py:15,question,"en: ask ai {question} | ask the ai {question} | tell me about {question} | explain {question} | who is {question} | ask {question}
+hi: {question} के बारे में बताओ | {question} समझाओ | एआई से पूछो {question} | {question} क्या है | {question} कौन है
+mr: {question} बद्दल सांग | {question} समजावून सांग | एआय ला विचार {question} | {question} काय आहे | {question} कोण आहे
+rom: {question} ke baare mein batao | {question} samjhao",OPEN
+assistant.help,low,sutradhar/nlu/intents.py:370,sutradhar/skills/ai.py:42,,"en: help | what are your capabilities | tell me your capabilities | list your capabilities | what can you help me with | what can you do | show commands | show me commands | what can i say | commands
+hi: मदद | तुम क्या कर सकते हो | क्या कर सकते हो | कमांड दिखाओ | मदद करो | मैं क्या बोल सकता हूं
+mr: मदत | तू काय करू शकतोस | तुम्ही काय करू शकता | कमांड दाखव | मदत कर | मी काय बोलू शकतो
+rom: help karo | kya kar sakte ho | commands dikhao",OPEN
+assistant.language,low,sutradhar/nlu/intents.py:376,sutradhar/skills/ai.py:48,lang,"en: speak {lang} | speak in {lang} | switch to {lang} | change language to {lang} | {lang} mode | talk in {lang} | use {lang}
+hi: {lang} बोलो | भाषा {lang} करो | {lang} भाषा चालू करो | भाषा बदलकर {lang} करो | {lang} में बात करो
+mr: {lang} बोल | {lang} बोला | भाषा {lang} कर | भाषा {lang} करा | भाषा बदलून {lang} कर | {lang} बोलत जा
+rom: {lang} bolo | bhasha {lang} karo | {lang} mein bolo",OPEN
+assistant.repeat,low,sutradhar/nlu/intents.py:382,sutradhar/core/engine.py (engine special),,"en: repeat that | again | do it again | repeat | one more time | once more
+hi: दोबारा करो | फिर से करो | फिर से | दोबारा | एक बार और
+mr: पुन्हा कर | परत कर | पुन्हा | आणखी एकदा | परत एकदा
+rom: phir se karo | dobara karo | punha kar",OPEN
+assistant.stop,low,sutradhar/nlu/intents.py:388,sutradhar/core/engine.py:308,,"en: stop | cancel | abort | never mind | stop it | stop that | nevermind | halt | cancel that
+hi: रुको | रुक जाओ | रोको | रद्द करो | छोड़ो | रुक | कैंसल करो | रहने दो
+mr: थांब | थांबा | रद्द कर | राहू दे | सोड | नको | थांबव | कॅन्सल कर
+rom: ruko | stop karo | thamb | rehne do | cancel karo",OPEN
+assistant.greet,low,sutradhar/nlu/intents.py:394,sutradhar/skills/ai.py:55,,"en: hello | hi | hey | good morning | good evening | good afternoon | good night | hello sutra | hey sutra | hi sutra
+hi: नमस्ते | नमस्कार | सुप्रभात | शुभ रात्रि | हैलो | हेलो
+mr: नमस्कार | नमस्ते | शुभ प्रभात | शुभ रात्री | राम राम | हॅलो
+rom: namaste | namaskar | ram ram",OPEN
+assistant.thanks,low,sutradhar/nlu/intents.py:400,sutradhar/skills/ai.py:60,,"en: thanks | thank you | thank you so much | thanks a lot | great job | well done
+hi: धन्यवाद | शुक्रिया | थैंक यू | बहुत धन्यवाद | बहुत बढ़िया
+mr: धन्यवाद | आभारी आहे | थँक यू | खूप धन्यवाद | छान
+rom: dhanyavad | shukriya | dhanyawad",OPEN
+assistant.about,low,sutradhar/nlu/intents.py:406,sutradhar/skills/ai.py:65,,"en: who are you | what are you | what is your name | introduce yourself
+hi: तुम कौन हो | आप कौन हो | तुम्हारा नाम क्या है | अपना परिचय दो | तुम क्या हो
+mr: तू कोण आहेस | तुम्ही कोण आहात | तुझे नाव काय आहे | तुझी ओळख करून दे | तू काय आहेस
+rom: tum kaun ho | tumhara naam kya hai | tu kon aahes",OPEN
+shell.run,high,sutradhar/nlu/intents.py:412,sutradhar/skills/ai.py:34,cmd,"en: run command {cmd} | execute command {cmd} | run shell command {cmd}
+hi: कमांड {cmd} चलाओ | शेल कमांड {cmd} चलाओ
+mr: कमांड {cmd} चालव | शेल कमांड {cmd} चालव
+rom: command {cmd} chalao",OPEN
+web.wikipedia,low,sutradhar/nlu/intents.py:423,sutradhar/skills/integrations.py:14,query,"en: wikipedia {query} | look up {query} on wikipedia
+hi: विकिपीडिया पर {query} खोजो
+mr: विकिपीडियावर {query} शोध
+rom: wikipedia par {query} khojo",OPEN
+desktop.visual_click,low,sutradhar/nlu/intents.py:429,sutradhar/skills/integrations.py:78,label,"en: visually click {label} | find and click {label} on screen
+hi: स्क्रीन देखकर {label} पर क्लिक करो
+mr: स्क्रीन पाहून {label} वर क्लिक कर
+rom: screen dekhkar {label} par click karo",OPEN
+workflow.codewords,low,sutradhar/nlu/intents.py:435,sutradhar/skills/integrations.py:44,workflow,"en: codewords workflow {workflow} | run codewords workflow {workflow}
+hi: कोडवर्ड्स वर्कफ़्लो {workflow} चलाओ
+mr: कोडवर्ड्स वर्कफ्लो {workflow} चालव",OPEN
+desktop.focus_window,medium,sutradhar/nlu/intents.py:441,sutradhar/skills/integrations.py:110,title,"en: switch window to {title} | focus window {title}
+hi: {title} विंडो पर जाओ
+mr: {title} विंडोवर जा",OPEN
+browser.links,low,sutradhar/nlu/intents.py:446,sutradhar/skills/integrations.py:90,,"en: list browser links | read visible browser links
+hi: ब्राउज़र के लिंक दिखाओ
+mr: ब्राउझरच्या लिंक दाखव",OPEN
+desktop.describe,low,sutradhar/nlu/intents.py:451,sutradhar/skills/integrations.py:84,,"en: describe active window | describe this window
+hi: सक्रिय विंडो का वर्णन करो
+mr: सक्रिय विंडोचे वर्णन कर",OPEN
+llm.gemini,low,sutradhar/nlu/intents.py:456,sutradhar/skills/integrations.py:153,prompt,"en: ask gemini {prompt}
+hi: जेमिनी से पूछो {prompt}
+mr: जेमिनीला विचार {prompt}",OPEN
+translate.screen,low,sutradhar/nlu/intents_more.py:4,sutradhar/skills/translate.py:47,lang,"en: translate my screen to {lang} | translate the screen to {lang} | translate this screen into {lang} | translate screen to {lang} | translate everything on my screen to {lang} | show my screen in {lang} | translate my screen into {lang} | translate this page to {lang}
+hi: मेरी स्क्रीन को {lang} में अनुवाद करो | स्क्रीन का {lang} में अनुवाद करो | स्क्रीन को {lang} में बदलो | स्क्रीन {lang} में दिखाओ | स्क्रीन का अनुवाद {lang} में करो | मेरी स्क्रीन {lang} में अनुवाद करो | इस पेज को {lang} में अनुवाद करो
+mr: माझी स्क्रीन {lang} मध्ये भाषांतर कर | स्क्रीनचे {lang} मध्ये भाषांतर कर | स्क्रीन {lang} मध्ये दाखव | स्क्रीन {lang} मध्ये बदल | माझ्या स्क्रीनचे {lang} मध्ये भाषांतर कर | हे पान {lang} मध्ये भाषांतर कर
+rom: screen ko {lang} mein translate karo | meri screen {lang} mein dikhao",OPEN
+translate.live,low,sutradhar/nlu/intents_more.py:10,sutradhar/skills/translate.py:66,lang,"en: translate my live screen | translate my live sccreen | translate my screen live | start live translation | translate my live screen to {lang} | start live translation in {lang} | translate my screen live in {lang} | live translate to {lang} | keep translating my screen to {lang} | start live translation to {lang} | live translation in {lang} | translate my screen live to {lang}
+hi: लाइव अनुवाद {lang} में शुरू करो | स्क्रीन को लाइव {lang} में अनुवाद करो | लाइव अनुवाद {lang} में चालू करो | स्क्रीन लाइव {lang} में अनुवाद करो
+mr: लाइव्ह भाषांतर {lang} मध्ये सुरू कर | स्क्रीन लाइव्ह {lang} मध्ये भाषांतर कर | लाइव्ह भाषांतर {lang} मध्ये चालू कर
+rom: live translation {lang} mein shuru karo",OPEN
+translate.stop,low,sutradhar/nlu/intents_more.py:16,sutradhar/skills/translate.py:145,,"en: stop translating | stop translation | clear the translation | remove the translation | hide the translation | show the original | stop live translation
+hi: अनुवाद बंद करो | अनुवाद हटाओ | असली भाषा दिखाओ | लाइव अनुवाद बंद करो | अनुवाद रोको
+mr: भाषांतर बंद कर | भाषांतर काढ | मूळ भाषा दाखव | लाइव्ह भाषांतर बंद कर | भाषांतर थांबव
+rom: translation band karo",OPEN
+translate.text,low,sutradhar/nlu/intents_more.py:22,sutradhar/skills/translate.py:155,lang text,"en: translate {text} to {lang} | translate {text} into {lang} | how do you say {text} in {lang} | what is {text} in {lang}
+hi: {text} को {lang} में अनुवाद करो | {text} का {lang} में अनुवाद करो | {text} को {lang} में बोलो
+mr: {text} चे {lang} मध्ये भाषांतर कर | {text} चं {lang} मध्ये भाषांतर कर | {text} {lang} मध्ये सांग",OPEN
+window.close_all,high,sutradhar/nlu/intents_more.py:27,sutradhar/skills/windowsctl.py:78,,"en: close all windows | close every window | close all open windows | close all the windows | close all apps | close everything | close all open apps | close all my windows
+hi: सब विंडो बंद करो | सारी विंडो बंद करो | सभी विंडो बंद करो | सब कुछ बंद करो | सारे ऐप बंद करो | सभी ऐप बंद करो | सारी विंडोज़ बंद करो
+mr: सर्व विंडो बंद कर | सगळ्या विंडो बंद कर | सर्व ॲप्स बंद कर | सगळे बंद कर | सर्व विंडोज बंद कर
+rom: sab window band karo | sab kuch band karo",OPEN
+window.close_except,high,sutradhar/nlu/intents_more.py:33,sutradhar/skills/windowsctl.py:83,app,"en: close all windows except {app} | close everything except {app} | close all other windows except {app} | close all apps except {app} | close all but {app} | close all windows but {app} | close every window except {app}
+hi: {app} को छोड़कर सब बंद करो | {app} के अलावा सब विंडो बंद करो | {app} छोड़कर सब बंद करो | {app} को छोड़कर सारी विंडो बंद करो
+mr: {app} सोडून सर्व बंद कर | {app} शिवाय सर्व विंडो बंद कर | {app} वगळता सर्व बंद कर | {app} सोडून सगळ्या विंडो बंद कर
+rom: {app} chhodkar sab band karo",OPEN
+whatsapp.send,high,sutradhar/nlu/intents_more.py:39,sutradhar/skills/messaging.py:151,contact text wa,"en: send a {wa} message to {contact} saying {text} | send {wa} message to {contact} saying {text} | send a {wa} message to {contact} {text} | message {contact} on {wa} saying {text} | message {contact} on {wa} {text} | tell {contact} on {wa} {text} | send {contact} a {wa} message saying {text} | text {contact} on {wa} saying {text} | send {contact} a {wa} message {text} | {wa} {contact} saying {text} | send a {wa} to {contact} saying {text}
+hi: {contact} को {wa} पर मैसेज भेजो {text} | {contact} को {wa} पर {text} भेजो | {wa} पर {contact} को {text} भेजो | {contact} को {wa} मैसेज भेजो {text} | {contact} को {wa} पर मैसेज करो {text} | {wa} पर {contact} को मैसेज भेजो {text} | {contact} को {wa} पर मैसेज भेजो कि {text} | {contact} को {wa} पर संदेश भेजो {text}
+mr: {contact} ला {wa} वर मेसेज पाठव {text} | {contact} ला {wa} वर {text} पाठव | {wa} वर {contact} ला {text} पाठव | {contact} ला {wa} मेसेज पाठव {text} | {wa} वर {contact} ला मेसेज पाठव {text} | {contact} ला {wa} वर मेसेज कर {text} | {contact} ला {wa} वर मेसेज पाठव की {text} | {contact} ला {wa} वर संदेश पाठव {text}
+rom: {contact} ko {wa} par message bhejo {text} | {contact} ko {wa} pe {text} bhejo | {contact} la {wa} var message pathav {text}",OPEN
+whatsapp.open,low,sutradhar/nlu/intents_more.py:45,sutradhar/skills/messaging.py:172,contact wa,"en: open {wa} chat with {contact} | open chat with {contact} on {wa} | open {contact} chat on {wa} | open my {wa} chat with {contact}
+hi: {wa} पर {contact} की चैट खोलो | {contact} की {wa} चैट खोलो | {wa} पर {contact} से चैट खोलो
+mr: {wa} वर {contact} ची चॅट उघड | {contact} ची {wa} चॅट उघड | {wa} वर {contact} शी चॅट उघड",OPEN
+contacts.add,low,sutradhar/nlu/intents_more.py:50,sutradhar/skills/messaging.py:193,name number,"en: save contact {name} number {number} | add contact {name} with number {number} | save {name} number {number} | save {name}'s number {number} | add {name} to contacts number {number}
+hi: {name} का नंबर {number} सेव करो | कॉन्टैक्ट {name} नंबर {number} सेव करो | {name} का नंबर {number} जोड़ो
+mr: {name} चा नंबर {number} सेव्ह कर | कॉन्टॅक्ट {name} नंबर {number} सेव्ह कर | {name} चा नंबर {number} जोडा",OPEN
+file.attach,low,sutradhar/nlu/intents_more.py:55,sutradhar/skills/files.py:29,,"en: attach a file | upload a file | choose a file | select a file | i want to upload a file | let me pick a file | attach file
+hi: फाइल अटैच करो | फाइल अपलोड करो | फाइल चुनो | एक फाइल चुनो | फाइल सेलेक्ट करो
+mr: फाइल अटॅच कर | फाइल अपलोड कर | फाइल निवड | एक फाइल निवडा | फाइल सिलेक्ट कर",OPEN
+file.current,low,sutradhar/nlu/intents_more.py:60,sutradhar/skills/files.py:34,,"en: which file do i have | what file is attached | is a file uploaded | did the file upload | do you have my file | what file did i upload | is my file there | which file is selected
+hi: कौन सी फाइल है | क्या फाइल अपलोड हुई | कौन सी फाइल अपलोड की है | क्या आपको फाइल मिली | कौन सी फाइल चुनी है
+mr: कोणती फाइल आहे | फाइल अपलोड झाली का | कोणती फाइल अपलोड केली | तुला फाइल मिळाली का | कोणती फाइल निवडली आहे",OPEN
+file.clear,low,sutradhar/nlu/intents_more.py:65,sutradhar/skills/files.py:42,,"en: clear the file | remove the attached file | forget the file | detach the file | clear attached file
+hi: फाइल हटाओ | अटैच की हुई फाइल हटाओ | फाइल भूल जाओ
+mr: फाइल काढ | अटॅच केलेली फाइल काढ | फाइल विसर",OPEN
+learn.teach,low,sutradhar/nlu/intents_more.py:70,sutradhar/skills/teaching.py:8,actions phrase,"en: when i say {phrase} do {actions} | when i say {phrase} then {actions} | teach you {phrase} means {actions} | learn that {phrase} means {actions} | remember that {phrase} means {actions}
+hi: जब मैं {phrase} बोलूँ तो {actions} करो | जब मैं {phrase} कहूँ तो {actions} | {phrase} का मतलब है {actions}
+mr: मी {phrase} म्हणालो तर {actions} कर | जेव्हा मी {phrase} म्हणेन तेव्हा {actions} | {phrase} म्हणजे {actions}",OPEN
+file.find,low,sutradhar/nlu/intents_more.py:76,sutradhar/skills/files.py:90,location query,"en: search for a file called {query} in {location} | search for a file called {query} | find files named {query} in {location} | find files named {query} | search my files for {query} | find the file {query} | search files for {query} in {location}
+hi: {query} नाम की फाइल खोजो | {location} में {query} नाम की फाइल खोजो
+mr: {query} नावाची फाइल शोध | {location} मध्ये {query} नावाची फाइल शोध",OPEN
+file.find_content,low,sutradhar/nlu/intents_more.py:81,sutradhar/skills/files.py:95,location query,"en: find files containing {query} in {location} | find files containing {query} | search file contents for {query}
+hi: {query} वाली फाइलें खोजो
+mr: {query} असलेल्या फाइल्स शोध",OPEN
+files.navigate,low,sutradhar/nlu/intents_more.py:86,sutradhar/skills/files.py:100,location,"en: go to folder {location} | navigate to folder {location} | browse folder {location}
+hi: {location} फोल्डर दिखाओ
+mr: {location} फोल्डर दाखव",OPEN
+learn.list_phrases,low,sutradhar/nlu/intents_more.py:91,sutradhar/skills/teaching.py:18,,"en: what have you learned | show my learned commands | list learned phrases
+hi: तुमने क्या सीखा | सीखे हुए कमांड दिखाओ
+mr: तू काय शिकलास | शिकलेल्या आज्ञा दाखव",OPEN
+whatsapp.compose,low,sutradhar/nlu/intents_more.py:97,sutradhar/skills/messaging.py:199,wa,"en: send a {wa} message | message someone on {wa}
+hi: {wa} पर मैसेज भेजो
+mr: {wa} वर संदेश पाठव",OPEN
+whatsapp.read,low,sutradhar/nlu/intents_more.py:103,sutradhar/skills/messaging.py:182,contact wa,"en: read messages from {contact} on {wa} | read {wa} messages from {contact} | show messages from {contact} on {wa}
+hi: {wa} पर {contact} के मैसेज पढ़ो
+mr: {wa} वर {contact} चे मेसेज वाच",OPEN
+desktop.inspect,low,sutradhar/nlu/intents_more.py:108,sutradhar/skills/windowsctl.py:103,,"en: list screen controls | what can i click | inspect active window | show available controls
+hi: स्क्रीन के कंट्रोल दिखाओ | विंडो के बटन दिखाओ
+mr: स्क्रीनचे कंट्रोल दाखव | विंडोचे बटण दाखव",OPEN
+desktop.invoke,high,sutradhar/nlu/intents_more.py:113,sutradhar/skills/windowsctl.py:111,label,"en: click control {label} | activate control {label} | press button {label}
+hi: {label} बटन पर क्लिक करो
+mr: {label} बटणावर क्लिक कर",OPEN
+whatsapp.compose_to,low,sutradhar/nlu/intents_more.py:119,sutradhar/skills/messaging.py:212,contact wa,"en: send a message to {contact} on {wa} | message {contact} on {wa}
+hi: {wa} पर {contact} को मैसेज भेजो
+mr: {wa} वर {contact} ला मेसेज पाठव",OPEN
+slide.next,low,sutradhar/nlu/intents_more.py:125,sutradhar/skills/docs.py:243,,"en: next slide | go to the next slide
+hi: अगली स्लाइड दिखाओ
+mr: पुढची स्लाइड दाखव",OPEN
+slide.previous,low,sutradhar/nlu/intents_more.py:130,sutradhar/skills/docs.py:248,,"en: previous slide | go back one slide
+hi: पिछली स्लाइड दिखाओ
+mr: मागची स्लाइड दाखव",OPEN
+learn.start,low,sutradhar/nlu/intents_more.py:136,sutradhar/skills/teaching.py:34,,"en: teach a phrase | teach a new phrase
+hi: नया वाक्य सिखाना है
+mr: नवीन वाक्य शिकवायचे आहे",OPEN
+whatsapp.draft,low,sutradhar/nlu/intents_more.py:142,sutradhar/skills/messaging.py:217,contact text wa,"en: compose a message to {contact} on {wa} saying {text} | draft a {wa} message to {contact} saying {text}
+hi: {wa} पर {contact} के लिए ड्राफ्ट लिखो {text}
+mr: {wa} वर {contact} साठी ड्राफ्ट लिहा {text}",OPEN
+whatsapp.draft_to,low,sutradhar/nlu/intents_more.py:147,sutradhar/skills/messaging.py:229,contact wa,"en: compose a message to {contact} on {wa} | draft a {wa} message to {contact}
+hi: {wa} पर {contact} के लिए ड्राफ्ट लिखो
+mr: {wa} वर {contact} साठी ड्राफ्ट लिहा",OPEN
+whatsapp.draft_prompt,low,sutradhar/nlu/intents_more.py:152,sutradhar/skills/messaging.py:233,wa,"en: compose msg on {wa} | compose a {wa} message | draft a {wa} message
+hi: {wa} पर ड्राफ्ट लिखो
+mr: {wa} वर ड्राफ्ट लिहा",OPEN
+workspace.pick,low,sutradhar/nlu/intents_pro.py:5,sutradhar/skills/coding.py:137,,"en: choose project folder | set project folder | change project folder | change the folder | browse for project folder | select coding folder | pick a project folder
+hi: प्रोजेक्ट फोल्डर चुनो | प्रोजेक्ट फोल्डर बदलो | कोडिंग फोल्डर चुनो | फोल्डर बदलो | प्रोजेक्ट फोल्डर सेट करो
+mr: प्रोजेक्ट फोल्डर निवडा | प्रोजेक्ट फोल्डर बदल | कोडिंग फोल्डर निवड | फोल्डर बदल | प्रोजेक्ट फोल्डर सेट कर
+rom: project folder chuno | project folder badlo | project folder niwad",OPEN
+workspace.set,low,sutradhar/nlu/intents_pro.py:11,sutradhar/skills/coding.py:144,place,"en: set project folder to {place} | use {place} for coding | use {place} as project folder | change folder to {place} | work in {place} | switch project folder to {place}
+hi: प्रोजेक्ट फोल्डर {place} करो | कोडिंग के लिए {place} फोल्डर इस्तेमाल करो | फोल्डर {place} में बदलो | {place} फोल्डर में काम करो
+mr: प्रोजेक्ट फोल्डर {place} कर | कोडिंगसाठी {place} फोल्डर वापर | फोल्डर {place} मध्ये बदल | {place} फोल्डरमध्ये काम कर
+rom: project folder {place} karo | {place} folder mein code likho",OPEN
+workspace.show,low,sutradhar/nlu/intents_pro.py:17,sutradhar/skills/coding.py:171,,"en: which folder am i coding in | show project folder | where are you saving code | current project folder | what is my project folder
+hi: कौन सा प्रोजेक्ट फोल्डर है | प्रोजेक्ट फोल्डर दिखाओ | कोड कहाँ सेव हो रहा है
+mr: कोणता प्रोजेक्ट फोल्डर आहे | प्रोजेक्ट फोल्डर दाखव | कोड कुठे सेव्ह होत आहे
+rom: project folder kaun sa hai",OPEN
+code.new_file,low,sutradhar/nlu/intents_pro.py:23,sutradhar/skills/coding.py:390,name,"en: create a new file {name} | create file {name} | new file {name} | make a file called {name} | create a file named {name}
+hi: नई फाइल {name} बनाओ | {name} फाइल बनाओ | नयी फाइल {name} बनाओ
+mr: नवीन फाइल {name} तयार कर | {name} फाइल बनव | नवी फाइल {name} तयार कर
+rom: nayi file {name} banao | {name} file banao",OPEN
+code.new_folder,low,sutradhar/nlu/intents_pro.py:29,sutradhar/skills/coding.py:403,name,"en: create a new folder {name} | make a folder called {name} | new folder {name} | create folder {name}
+hi: नया फोल्डर {name} बनाओ | {name} फोल्डर बनाओ | नयी फोल्डर {name} बनाओ
+mr: नवीन फोल्डर {name} तयार कर | {name} फोल्डर बनव | नवा फोल्डर {name} तयार कर
+rom: naya folder {name} banao",OPEN
+code.open_vscode,low,sutradhar/nlu/intents_pro.py:35,sutradhar/skills/coding.py:412,,"en: open vs code here | open project in vs code | open the project in vscode | open workspace in vs code | open my project in vs code
+hi: प्रोजेक्ट वीएस कोड में खोलो | वीएस कोड में प्रोजेक्ट खोलो | प्रोजेक्ट वीएस कोड में दिखाओ
+mr: प्रोजेक्ट वीएस कोड मध्ये उघड | वीएस कोड मध्ये प्रोजेक्ट उघड
+rom: project vs code mein kholo",OPEN
+code.run_file,medium,sutradhar/nlu/intents_pro.py:41,sutradhar/skills/coding.py:420,,"en: run the file | run this file | run my code | run the code | execute the file
+hi: फाइल चलाओ | कोड चलाओ | यह फाइल चलाओ
+mr: फाइल चालव | कोड चालव | ही फाइल चालव
+rom: file chalao | code chalao",OPEN
+record.start,low,sutradhar/nlu/intents_pro.py:47,sutradhar/skills/recording.py:160,duration,"en: record my screen | start screen recording | start recording my screen | start recording the screen | record the screen | screen record | record screen | record my screen for {duration} | record the screen for {duration} | start screen recording for {duration} | screen record for {duration} | start recording screen for {duration}
+hi: स्क्रीन रिकॉर्ड करो | मेरी स्क्रीन रिकॉर्ड करो | स्क्रीन रिकॉर्डिंग शुरू करो | {duration} के लिए स्क्रीन रिकॉर्ड करो | {duration} तक स्क्रीन रिकॉर्ड करो | {duration} के लिए मेरी स्क्रीन रिकॉर्ड करो | स्क्रीन रिकॉर्डिंग चालू करो
+mr: स्क्रीन रेकॉर्ड कर | माझी स्क्रीन रेकॉर्ड कर | स्क्रीन रेकॉर्डिंग सुरू कर | {duration} साठी स्क्रीन रेकॉर्ड कर | {duration} साठी माझी स्क्रीन रेकॉर्ड कर | {duration} पर्यंत स्क्रीन रेकॉर्ड कर | स्क्रीन रेकॉर्डिंग चालू कर
+rom: screen record karo | {duration} ke liye screen record karo",OPEN
+record.stop,low,sutradhar/nlu/intents_pro.py:53,sutradhar/skills/recording.py:202,,"en: stop screen recording | stop recording the screen | stop the screen recording | end screen recording | finish screen recording
+hi: स्क्रीन रिकॉर्डिंग बंद करो | स्क्रीन रिकॉर्डिंग रोको | स्क्रीन रिकॉर्डिंग खत्म करो | स्क्रीन रिकॉर्ड बंद करो
+mr: स्क्रीन रेकॉर्डिंग बंद कर | स्क्रीन रेकॉर्डिंग थांबव | स्क्रीन रेकॉर्डिंग संपव | स्क्रीन रेकॉर्ड बंद कर
+rom: screen recording band karo",OPEN
+game.launch,low,sutradhar/nlu/intents_pro.py:59,sutradhar/skills/games.py:89,game,"en: launch game {game} | start game {game} | play game {game} | launch the game {game} | open game {game} | play {game} game | launch {game} game | start {game} game
+hi: गेम {game} चालू करो | {game} गेम चालू करो | गेम {game} खोलो | {game} गेम खोलो | गेम {game} खेलो | {game} गेम खेलो | गेम {game} शुरू करो
+mr: गेम {game} सुरू कर | {game} गेम सुरू कर | गेम {game} उघड | {game} गेम उघड | गेम {game} खेळ | {game} गेम खेळ | {game} गेम चालू कर
+rom: game {game} chalu karo | {game} game chalu karo | {game} game khelo",OPEN
+game.list,low,sutradhar/nlu/intents_pro.py:65,sutradhar/skills/games.py:115,,"en: list my games | show my games | what games do i have | which games are installed
+hi: मेरे गेम दिखाओ | कौन से गेम हैं | मेरे गेम्स की सूची दिखाओ
+mr: माझे गेम दाखव | कोणते गेम आहेत | माझ्या गेम्सची यादी दाखव
+rom: mere games dikhao",OPEN
+doc.font_size,medium,sutradhar/nlu/intents_pro.py:71,sutradhar/skills/docs.py:203,size slide,"en: set font size to {size} => scope=all | make the font size {size} => scope=all | change font size to {size} => scope=all | font size {size} => scope=all | set text size to {size} => scope=all | set title font size to {size} => scope=title | change title size to {size} => scope=title | set body font size to {size} => scope=body | set font size to {size} on slide {slide} => scope=all | make slide {slide} font size {size} => scope=all | change the font size to {size} => scope=all | set the font size of titles to {size} => scope=title
+hi: फॉन्ट साइज {size} करो => scope=all | फॉन्ट का साइज {size} करो => scope=all | टेक्स्ट साइज {size} करो => scope=all | टाइटल का फॉन्ट साइज {size} करो => scope=title | स्लाइड {slide} का फॉन्ट साइज {size} करो => scope=all | बॉडी का फॉन्ट साइज {size} करो => scope=body | फॉन्ट साइज {size} कर दो => scope=all
+mr: फॉन्ट साइज {size} कर => scope=all | फॉन्टचा आकार {size} कर => scope=all | टेक्स्ट साइज {size} कर => scope=all | टायटलचा फॉन्ट साइज {size} कर => scope=title | स्लाइड {slide} चा फॉन्ट साइज {size} कर => scope=all | बॉडीचा फॉन्ट साइज {size} कर => scope=body | फॉन्ट साइज {size} करा => scope=all
+rom: font size {size} karo => scope=all | title ka font size {size} karo => scope=title",OPEN
+doc.font_step,medium,sutradhar/nlu/intents_pro.py:77,sutradhar/skills/docs.py:208,delta,"en: make the text bigger => delta=2 | increase font size => delta=2 | make the text smaller => delta=2, sign=-1 | decrease font size => delta=2, sign=-1 | increase font size by {delta} | decrease font size by {delta} => sign=-1 | make the font bigger => delta=2 | make the font smaller => delta=2, sign=-1
+hi: फॉन्ट साइज बढ़ाओ => delta=2 | टेक्स्ट बड़ा करो => delta=2 | फॉन्ट साइज घटाओ => delta=2, sign=-1 | टेक्स्ट छोटा करो => delta=2, sign=-1 | फॉन्ट साइज {delta} से बढ़ाओ | फॉन्ट साइज {delta} से घटाओ => sign=-1
+mr: फॉन्ट साइज वाढव => delta=2 | टेक्स्ट मोठा कर => delta=2 | फॉन्ट साइज कमी कर => delta=2, sign=-1 | टेक्स्ट लहान कर => delta=2, sign=-1 | फॉन्ट साइज {delta} ने वाढव | फॉन्ट साइज {delta} ने कमी कर => sign=-1",OPEN
+doc.font_name,medium,sutradhar/nlu/intents_pro.py:82,sutradhar/skills/docs.py:214,font,"en: change font to {font} | set font to {font} | use {font} font | make the font {font}
+hi: फॉन्ट {font} करो | फॉन्ट बदलकर {font} करो | {font} फॉन्ट इस्तेमाल करो
+mr: फॉन्ट {font} कर | फॉन्ट बदलून {font} कर | {font} फॉन्ट वापर",OPEN
+convert.file,medium,sutradhar/nlu/intents_pro.py:87,sutradhar/skills/convert.py:270,fmt,"en: convert this to {fmt} | convert it to {fmt} | make a {fmt} of this | make this a {fmt} | save this as {fmt} | convert this file to {fmt} | make a {fmt} file of this | export this as {fmt} | convert the selected file to {fmt} | convert the file to {fmt} | turn this into a {fmt} | convert this image to {fmt}
+hi: इसे {fmt} में बदलो | इसको {fmt} में कन्वर्ट करो | इसका {fmt} बनाओ | इस फाइल को {fmt} में बदलो | {fmt} में कन्वर्ट करो | इसे {fmt} बनाओ | इस इमेज को {fmt} में बदलो
+mr: हे {fmt} मध्ये बदल | याला {fmt} मध्ये कन्वर्ट कर | याचा {fmt} बनव | ही फाइल {fmt} मध्ये बदल | {fmt} मध्ये कन्वर्ट कर | याची {fmt} फाइल बनव | ही इमेज {fmt} मध्ये बदल
+rom: isko {fmt} mein badlo | iska {fmt} banao | ye {fmt} mein convert karo",OPEN
+convert.screen_pdf,low,sutradhar/nlu/intents_pro.py:93,sutradhar/skills/convert.py:286,,"en: make a pdf of my screen | make a pdf of the screen | make a pdf of what is on my screen | save my screen as pdf | screen to pdf | make a pdf of the current screen | turn my screen into a pdf | make a pdf of this topic | make a pdf of the present topic | make a pdf of this page | make a pdf of this image | convert my screen to pdf
+hi: मेरी स्क्रीन का पीडीएफ बनाओ | स्क्रीन का पीडीएफ बनाओ | स्क्रीन को पीडीएफ में बदलो | इस टॉपिक का पीडीएफ बनाओ | इस पेज का पीडीएफ बनाओ | स्क्रीन पर जो है उसका पीडीएफ बनाओ | इस इमेज का पीडीएफ बनाओ
+mr: माझ्या स्क्रीनची पीडीएफ बनव | स्क्रीनची पीडीएफ बनव | स्क्रीन पीडीएफ मध्ये बदल | या टॉपिकची पीडीएफ बनव | या पेजची पीडीएफ बनव | स्क्रीनवर जे आहे त्याची पीडीएफ बनव | या इमेजची पीडीएफ बनव
+rom: screen ka pdf banao | is topic ka pdf banao",OPEN
+routine.run,medium,sutradhar/nlu/intents_pro.py:99,sutradhar/skills/habits.py:8,name,"en: run routine {name} | start routine {name} | run my {name} routine | run the {name} routine
+hi: रूटीन {name} चलाओ | {name} रूटीन चलाओ
+mr: रूटीन {name} चालव | {name} रूटीन चालव",OPEN
+routine.list,low,sutradhar/nlu/intents_pro.py:104,sutradhar/skills/habits.py:22,,"en: list my routines | show my routines | what routines do i have
+hi: मेरे रूटीन दिखाओ | रूटीन की सूची दिखाओ
+mr: माझे रूटीन दाखव | रूटीनची यादी दाखव",OPEN
+learn.set,low,sutradhar/nlu/intents_pro.py:109,sutradhar/skills/habits.py:28,,"en: start learning from my activity => state=on | turn on learning => state=on | learn from me => state=on | stop learning from my activity => state=off | turn off learning => state=off | stop learning => state=off | enable learning => state=on | disable learning => state=off
+hi: मेरी गतिविधि से सीखना शुरू करो => state=on | लर्निंग चालू करो => state=on | सीखना बंद करो => state=off | लर्निंग बंद करो => state=off | मुझसे सीखो => state=on
+mr: माझ्या कृतींमधून शिकायला सुरुवात कर => state=on | लर्निंग चालू कर => state=on | शिकणे बंद कर => state=off | लर्निंग बंद कर => state=off | माझ्याकडून शिक => state=on",OPEN
+learn.forget,medium,sutradhar/nlu/intents_pro.py:114,sutradhar/skills/habits.py:35,,"en: forget what you learned | delete my learning data | forget everything you learned | erase what you learned about me
+hi: जो सीखा वो भूल जाओ | सीखा हुआ डेटा हटाओ | मेरे बारे में सीखा हुआ मिटाओ
+mr: जे शिकलास ते विसर | शिकलेला डेटा काढून टाक | माझ्याबद्दल शिकलेले पुसून टाक",OPEN
+learn.insights,low,sutradhar/nlu/intents_pro.py:119,sutradhar/skills/habits.py:41,,"en: what have you learned about me | show my habits | show insights | show my usage
+hi: तुमने मेरे बारे में क्या सीखा | मेरी आदतें दिखाओ | इनसाइट्स दिखाओ
+mr: तू माझ्याबद्दल काय शिकलास | माझ्या सवयी दाखव | इनसाइट्स दाखव",OPEN
+assistant.quit,medium,sutradhar/nlu/intents_pro.py:124,sutradhar/skills/ai.py:70,,"en: quit sutradhar | exit sutradhar | close sutradhar | shut down sutradhar | close the assistant | exit the assistant | quit the assistant
+hi: सूत्रधार बंद करो | सूत्रधार से बाहर निकलो | असिस्टेंट बंद करो
+mr: सूत्रधार बंद कर | सूत्रधार मधून बाहेर पड | असिस्टंट बंद कर
+rom: sutradhar band karo",OPEN
+assistant.voice,low,sutradhar/nlu/intents_pro.py:130,sutradhar/skills/ai.py:76,gender,"en: use {gender} voice | switch to {gender} voice | speak in a {gender} voice | change voice to {gender} | use a {gender} voice
+hi: {gender} आवाज इस्तेमाल करो | {gender} आवाज में बोलो | आवाज {gender} बदलो | {gender} वॉइस इस्तेमाल करो
+mr: {gender} आवाज वापर | {gender} आवाजात बोल | {gender} वॉइस वापर
+rom: {gender} awaz mein bolo",OPEN
+stream.start,high,sutradhar/nlu/intents_pro.py:137,sutradhar/skills/recording.py:231,,"en: start live stream | start livestream | start streaming | go live on obs | start obs stream
+hi: लाइव स्ट्रीम शुरू करो | लाइव स्ट्रीम चालू करो
+mr: लाइव्ह स्ट्रीम सुरू कर | लाइव्ह स्ट्रीम चालू कर
+rom: live stream chalu karo",OPEN
+stream.stop,low,sutradhar/nlu/intents_pro.py:143,sutradhar/skills/recording.py:235,,"en: stop live stream | stop livestream | stop streaming | end live stream | stop obs stream
+hi: लाइव स्ट्रीम बंद करो | लाइव स्ट्रीम रोको
+mr: लाइव्ह स्ट्रीम बंद कर | लाइव्ह स्ट्रीम थांबव
+rom: live stream band karo",OPEN
+stream.status,low,sutradhar/nlu/intents_pro.py:149,sutradhar/skills/recording.py:239,,"en: stream status | live stream status | am i streaming
+hi: लाइव स्ट्रीम स्थिति
+mr: लाइव्ह स्ट्रीम स्थिती",OPEN
+assistant.mic_test,low,sutradhar/nlu/intents_pro.py:154,sutradhar/skills/ai.py:83,,"en: let me hear my voice | let me listen to my voice | listen to my voice | play back my voice | test my microphone | let me hear my own voice
+hi: मेरी आवाज सुनाओ | माइक्रोफोन टेस्ट करो
+mr: माझा आवाज ऐकव | मायक्रोफोन तपास",OPEN
+assistant.voice_test,low,sutradhar/nlu/intents_pro.py:159,sutradhar/skills/ai.py:93,,"en: test your voice | let me hear your voice | speak to me | let me listen to your voice | let me listen you voice | let me listen your voice
+hi: अपनी आवाज सुनाओ
+mr: तुझा आवाज ऐकव",OPEN
+memory.last,low,sutradhar/nlu/intents_pro.py:165,sutradhar/skills/memory_skill.py:7,,"en: what did i just do | what was my last task | last task | last command | what did you do last | what was the last command | what did we do
+hi: मैंने अभी क्या किया | पिछला काम क्या था | आखिरी कमांड क्या था
+mr: मी आत्ता काय केले | मागील काम काय होते | शेवटचा कमांड काय होता
+rom: pichla kaam kya tha | last task kya tha",OPEN
+memory.show,low,sutradhar/nlu/intents_pro.py:171,sutradhar/skills/memory_skill.py:32,,"en: what do you remember | show memory | show my memory | what is in your memory | show context
+hi: तुम्हें क्या याद है | मेमोरी दिखाओ | मेरी मेमोरी दिखाओ
+mr: तुला काय लक्षात आहे | मेमरी दाखव | माझी मेमरी दाखव
+rom: memory dikhao | kya yaad hai",OPEN
+memory.remember,low,sutradhar/nlu/intents_pro.py:177,sutradhar/skills/memory_skill.py:57,fact,"en: save to memory {fact} | remember fact {fact} | memorize {fact} | remember my {fact}
+hi: मेमोरी में सेव करो {fact} | यह बात याद रखो {fact}
+mr: मेमरीमध्ये सेव्ह कर {fact} | ही गोष्ट लक्षात ठेव {fact}
+rom: memory mein save karo {fact}",OPEN
+memory.forget,medium,sutradhar/nlu/intents_pro.py:183,sutradhar/skills/memory_skill.py:78,,"en: clear memory | forget memory | reset memory | clear your memory
+hi: मेमोरी साफ करो | मेमोरी मिटाओ
+mr: मेमरी साफ कर | मेमरी पुसून टाक
+rom: memory clear karo",OPEN
+window.list,low,sutradhar/nlu/intents_pro.py:189,sutradhar/skills/automation.py:27,,"en: what apps are open | list open windows | show open windows | running apps | which apps are open
+hi: कौन से ऐप खुले हैं | खुली विंडो दिखाओ | चल रहे ऐप दिखाओ
+mr: कोणते ॲप्स उघडे आहेत | उघड्या विंडो दाखव | चालू असलेले ॲप्स दाखव
+rom: kaun se apps khule hain | open windows dikhao",OPEN
+app.shortcut,medium,sutradhar/nlu/intents_pro.py:195,sutradhar/skills/automation.py:43,,"en: save file => action=save | save this => action=save | save document => action=save | new tab => action=new_tab | open new tab => action=new_tab | close tab => action=close_tab | close this tab => action=close_tab | reopen tab => action=reopen_tab | refresh page => action=refresh | reload page => action=refresh | go back => action=back | go forward => action=forward | zoom in => action=zoom_in | zoom out => action=zoom_out | reset zoom => action=zoom_reset | new file shortcut => action=new_file | open terminal in vscode => action=vscode_terminal
+hi: फाइल सेव करो => action=save | नया टैब खोलो => action=new_tab | टैब बंद करो => action=close_tab | पेज रीफ्रेश करो => action=refresh | वापस जाओ => action=back | ज़ूम इन => action=zoom_in | ज़ूम आउट => action=zoom_out
+mr: फाइल सेव्ह कर => action=save | नवीन टॅब उघड => action=new_tab | टॅब बंद कर => action=close_tab | पेज रिफ्रेश कर => action=refresh | मागे जा => action=back | झूम इन => action=zoom_in | झूम आउट => action=zoom_out
+rom: file save karo => action=save | new tab kholo => action=new_tab | tab band karo => action=close_tab",OPEN
+input.find,medium,sutradhar/nlu/intents_pro.py:201,sutradhar/skills/automation.py:58,query,"en: find on page {query} | search in page {query} | find in app {query} | ctrl f {query}
+hi: पेज पर {query} खोजो | ऐप में {query} ढूंढो
+mr: पेजवर {query} शोध | ॲपमध्ये {query} शोध
+rom: page par {query} dhundo",OPEN
+system.network,low,sutradhar/nlu/intents_pro.py:207,sutradhar/skills/automation.py:77,,"en: wifi status | network status | ip address | check internet | am i connected | check wifi
+hi: वाईफाई स्टेटस | नेटवर्क स्टेटस | आईपी एड्रेस बताओ | इंटरनेट चेक करो
+mr: वायफाय स्टेटस | नेटवर्क स्थिती | आयपी पत्ता सांग | इंटरनेट तपासा
+rom: wifi status | internet check karo",OPEN
+system.recycle_empty,high,sutradhar/nlu/intents_pro.py:213,sutradhar/skills/automation.py:96,,"en: empty recycle bin | clear recycle bin | empty the recycle bin
+hi: रीसाइकल बिन खाली करो | रीसाइकल बिन साफ करो
+mr: रिसायकल बिन रिकामा कर | रिसायकल बिन साफ कर
+rom: recycle bin khali karo",OPEN
+fun.joke,low,plugins/example_plugin.py:10,plugins/example_plugin.py:24,,"en: tell me a joke | make me laugh
+hi: एक जोक सुनाओ | मुझे हँसाओ
+mr: एक विनोद सांग | मला हसव
+rom: ek joke sunao | ek vinod sang",OPEN
+focus.start,low,plugins/example_plugin.py:30,plugins/example_plugin.py:37,duration,"en: focus mode for {duration} | start focus mode for {duration}
+hi: {duration} के लिए फोकस मोड चालू करो
+mr: {duration} साठी फोकस मोड सुरू कर",OPEN

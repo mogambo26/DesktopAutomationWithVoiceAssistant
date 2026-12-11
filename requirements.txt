@@ -1,0 +1,37 @@
+# Sutradhar desktop + voice, Windows 10/11, Python 3.12 (64-bit).
+# From the repository root: .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+# For speaker enrollment and Argos translation, install requirements-full.txt instead.
+-r requirements-voice.txt
+
+# Desktop, input and system integration
+PySide6>=6.7            # UI (LGPL)
+pyautogui>=0.9.54       # mouse / keyboard / screenshots (BSD)
+pynput>=1.7.7           # global hotkeys + macro recorder (LGPL)
+psutil>=5.9             # battery / CPU / processes (BSD)
+rapidfuzz>=3.6          # fuzzy matching across scripts (MIT)
+numpy>=1.26             # audio buffers (BSD)
+Pillow>=11.2.1            # screenshots (HPND)
+pygetwindow>=0.0.9      # focus windows by name (BSD)
+pytesseract>=0.3.10     # screen reading / click-by-text (Apache-2.0); also install Tesseract OCR itself
+pycaw>=20230407; sys_platform == "win32"      # exact volume control (MIT)
+comtypes>=1.2; sys_platform == "win32"
+winrt-Windows.Devices.Radios>=3.2; sys_platform == "win32"
+winrt-Windows.Foundation>=3.2; sys_platform == "win32"
+winrt-Windows.Foundation.Collections>=3.2; sys_platform == "win32"
+yt-dlp>=2024.1.1        # play the first YouTube result (Unlicense)
+fastapi>=0.110          # optional local API (MIT)
+pydantic>=2             # local API request models
+keyring>=25; sys_platform == "win32"  # SMTP app passwords in Windows Credential Manager
+uvicorn>=0.27           # optional local API (BSD)
+python-pptx>=0.6.23     # edit PowerPoint text/fonts (MIT)
+python-docx>=1.1        # edit Word text/fonts (MIT)
+openpyxl>=3.1           # edit Excel fonts, csv <-> xlsx (MIT)
+pypdfium2>=4.30         # PDF -> images/text (Apache-2.0/BSD)
+websocket-client>=1.7   # talk to OBS Studio (Apache-2.0)
+pywin32>=306; sys_platform == "win32"   # live PowerPoint / Word / Excel + Explorer selection (PSF)
+mss>=9.0                # built-in screen recorder: fast screen capture (MIT)
+imageio-ffmpeg>=0.4.9   # built-in screen recorder: bundled ffmpeg encoder (BSD)
+
+# Local, visible browser automation and Windows accessibility controls.
+playwright>=1.49
+pywinauto>=0.6.8; sys_platform == "win32"

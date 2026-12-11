@@ -1,0 +1,4 @@
+# All active Python runtime integrations, including optional local ML features.
+-r requirements.txt
+resemblyzer>=0.1.4  # My-Voice-Only enrollment; webrtcvad may require MSVC Build Tools
+argostranslate>=1.9 # offline translation; language packs are a separate download

@@ -1,0 +1,33 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  color: #ecf4ff;
+  background: #0c1320;
+}
+
+body { margin: 0; }
+main { width: min(42rem, calc(100% - 2rem)); margin: 4rem auto; }
+header { margin-bottom: 2rem; }
+h1 { margin: 0; font-size: 2.8rem; }
+#status { color: #a9bfd7; }
+label { display: block; margin: 1rem 0 .5rem; font-weight: 600; }
+
+input, button {
+  box-sizing: border-box;
+  border: 1px solid #415572;
+  border-radius: .5rem;
+  padding: .75rem 1rem;
+  color: inherit;
+  background: #17243a;
+  font: inherit;
+}
+
+input { width: 100%; min-width: 0; }
+button { cursor: pointer; }
+button:hover, button:focus-visible { background: #233d5f; }
+button:disabled { cursor: wait; opacity: .65; }
+.row { display: flex; gap: .65rem; }
+.actions { flex-wrap: wrap; margin-top: .75rem; }
+form, #activity { margin-top: 1.75rem; }
+#question { margin-top: 1.5rem; color: #a6daff; }
+#activity p { border-top: 1px solid #273952; padding-top: 1rem; overflow-wrap: anywhere; }
